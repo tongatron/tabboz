@@ -10,6 +10,8 @@ self.addEventListener('install', event => {
         await cache.put(new URL(path, self.registration.scope).href, response);
       }));
     }
+    // Appena tutto è scaricato prende il posto della versione vecchia (vale dal prossimo caricamento).
+    await self.skipWaiting();
   })());
 });
 self.addEventListener('activate', event => {

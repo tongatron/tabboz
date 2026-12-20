@@ -1,4 +1,4 @@
-const CACHE = "tabboz-52b181bcfa4750af";
+const CACHE = "tabboz-86e41e2e57037c5a";
 const FILES = [
   "index.html",
   "mobile.css",
@@ -347,6 +347,8 @@ self.addEventListener('install', event => {
         await cache.put(new URL(path, self.registration.scope).href, response);
       }));
     }
+    // Appena tutto è scaricato prende il posto della versione vecchia (vale dal prossimo caricamento).
+    await self.skipWaiting();
   })());
 });
 self.addEventListener('activate', event => {
