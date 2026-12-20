@@ -1,0 +1,307 @@
+:root {
+  --ink: #191c18; --paper: #f6f5ee; --panel: #fffef8; --line: #cccfc1; --acid: #d6ff4b;
+  color-scheme: light; font-family: system-ui, sans-serif; color: var(--ink); background: var(--paper);
+}
+* { box-sizing: border-box }
+body, #screen, .window, .window *, button, input, select { font-family: inherit }
+body { margin: 0; background: var(--paper) }
+.mast { display: flex; align-items: center; gap: .75rem; background: var(--ink); color: #fff; padding: 14px max(5vw,env(safe-area-inset-left)); font-weight: 800 }
+.mast img { width: 32px; image-rendering: pixelated }
+#screen { display: block; min-height: calc(100svh - 60px); height: auto; padding: clamp(14px,4vw,48px); background: var(--paper) }
+#start { max-width: 1000px; margin: min(6vh,60px) auto; background: var(--panel); display: grid; grid-template-columns: 1fr 1.15fr; border: 1px solid var(--ink); border-radius: 20px; overflow: hidden }
+#start[hidden] { display: none }
+.cover,.portrait { background-color: var(--acid); background-image: radial-gradient(#8eab35 1px, transparent 1px); background-size: 7px 7px; display: grid; place-items: center }
+.cover img { width: min(52%,210px); image-rendering: pixelated; transform: rotate(-7deg); filter: drop-shadow(7px 9px 0 #46560d33) }
+#start section { padding: clamp(26px,5vw,68px) }
+#start h1 { margin: 0; font-size: clamp(48px,7vw,90px); letter-spacing: -.085em; line-height: .9 }
+#start section > p { line-height: 1.55; max-width: 32ch }
+button, summary { cursor: pointer; touch-action: manipulation }
+#play,.window button,.window summary { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 11px 16px; min-height: 44px; font-size: 1rem; color: var(--ink); box-shadow: none }
+#play,.window .button_ok { background: var(--ink); color: var(--paper); font-weight: bold }
+#play { margin: 8px 0; padding: 15px 25px }
+#start .credits { font-size: .78rem; color: #55594f; max-width: none }
+a { color: inherit }
+button:focus-visible,summary:focus-visible,a:focus-visible { outline: 3px solid #4774e6; outline-offset: 2px }
+.window button:active,#play:active { transform: translateY(1px) }
+button:disabled { opacity: .55; cursor: default }
+.wall { background: #10150e70 }
+.window { color: var(--ink); background: var(--panel); border: 1px solid var(--line); padding: 0; border-radius: 16px; box-shadow: 0 16px 70px #171e1329; font-size: 1rem }
+.window.dashboard { position: relative !important; inset: auto !important; width: min(100%,1040px) !important; height: auto !important; margin: auto !important; border: 0; background: transparent; box-shadow: none }
+.wall:has(+ .dashboard) { display: none !important }
+.dashboard > .title-bar { display: none }
+.overview { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start }
+.dashboard .dlg_item { position: static !important; inset: auto !important; width: auto !important; height: auto !important }
+.profile,.activities,.overview details { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px,3vw,30px) }
+.profile { display: grid; grid-template-columns: minmax(100px,.8fr) minmax(140px,1fr); gap: 18px }
+.profile header { grid-column: 1/-1 }
+.profile header p { margin: 0; color: #59604e; font-size: .85rem }
+.profile header h1,.activities h2 { margin: 6px 0; letter-spacing: -.055em; line-height: 1.1 }
+.profile h1 { font-size: clamp(26px,4vw,48px) }
+.profile header .dlg_item,.profile dd .dlg_item { display: inline }
+.portrait { border-radius: 10px; overflow: hidden; min-height: 250px }
+.portrait canvas { max-width: 100%; image-rendering: pixelated }
+.profile dl { margin: 0 }
+.profile dt { font-size: .82rem; color: #565c50 }
+.profile dd { margin: 3px 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); min-height: 1.4em; font-weight: 700; font-variant-numeric: tabular-nums }
+.profile dd .dlg_item + .dlg_item { margin-left: .4em }
+.activities h2 { margin-bottom: 18px }
+.tiles,.commands { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
+.tiles button { display: flex; align-items: center; gap: 10px; text-align: left; min-height: 60px; font-weight: 650 }
+.tiles button::before { content: ''; width: 32px; height: 32px; flex: none; background: var(--icon) center / contain no-repeat; image-rendering: pixelated }
+.overview details { grid-column: 1/-1; padding: 0 }
+.overview summary { padding: 16px 24px; border: 0; font-weight: bold }
+.commands { padding: 0 20px 20px }
+.commands button { margin: 3px; font-size: .9rem }
+.window.sheet,.window.messagebox { position: fixed !important; left: 50% !important; top: 50% !important; transform: translate(-50%,-50%); width: min(530px,calc(100% - 24px)) !important; max-width: none; height: auto !important; max-height: 90dvh; overflow: auto; overscroll-behavior: contain; margin: 0 !important }
+.window .title-bar { background: var(--ink); color: white; padding: 10px 16px; min-height: 46px; position: sticky; top: 0; z-index: 1 }
+.window .title-bar-text { font-size: 1rem; letter-spacing: 0 }
+.window .title-bar-controls button { display: none }
+.window .title-bar-controls button.control61536 { display: block; min-width: 44px; padding: 0; color: white; background: transparent; border: 0 }
+.control61536::after { content: '×'; font-size: 24px }
+.sheet-body,.messagebox .window-body { margin: 0; padding: 18px; font-size: 1rem; line-height: 1.45 }
+.sheet-body { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px }
+.sheet-body > * { position: static !important; width: auto !important; height: auto !important; text-align: start; max-width: 100% }
+.sheet-body img,.sheet-body canvas { justify-self: center; image-rendering: pixelated }
+.sheet-body > [data-class=BorShade],.sheet-body > div:not(:has(*)):empty { display: none }
+.sheet-body button { width: 100% !important }
+.sheet-body input:not([type=checkbox],[type=radio]),.sheet-body select { width: 100% !important; max-width: 100%; min-height: 44px; font-size: 1rem; background-color: white; color: #191c18 }
+.sheet-body label { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem }
+.messagebox .container { align-items: flex-start }
+.messagebox .field-row { flex-wrap: wrap }
+@media (max-width: 700px) {
+  #start,.overview { grid-template-columns: minmax(0,1fr) }
+  #start { margin: 0 auto }
+  .cover { min-height: 165px }
+  .cover img { width: 108px }
+  .overview { gap: 12px }
+  .profile { gap: 12px }
+  .tiles button { padding: 8px }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #edf0e3; --paper: #191c18; --panel: #242820; --line: #515748; color-scheme: dark }
+  .mast,.window .title-bar { background: #10130f }
+  .profile dt,.profile header p,#start .credits { color: #bac1b2 }
+}
+body { font-family: system-ui, sans-serif }
+.garage { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.garage > .control116,.garage dl { grid-column: 1/-1 }
+.garage dl { display: grid; grid-template-columns: 1fr auto; margin: 0 0 12px; padding: 14px; border-radius: 12px; background: var(--paper); gap: 8px }
+.garage dd { margin: 0; font-weight: bold }
+.garage .ws_border,.sheet-body [data-class=STATIC] { border: 0 }
+.garage dl .dlg_item { position: static !important; height: auto !important; width: auto !important }
+.garage dd .dlg_item:is(:empty),.profile dd:not(:has(.dlg_item:not(:empty))) { min-width: 1ch }
+.window.sheet,.window.messagebox { scrollbar-width: thin; scrollbar-color: var(--line) transparent }
+.profile dd .dlg_item:first-child[data-blank]::after,
+.garage dd .dlg_item[data-blank]::after { content: '—'; color: #78816e }
+.profile dt .dlg_item { text-align: left }
+
+/* Windows 98 chiaro: finestre grigie in rilievo, barre del titolo blu, campi incassati. */
+:root {
+  color-scheme: light; --ink: #000; --paper: #c0c0c0; --panel: #c0c0c0; --line: #808080;
+  --desk: #008080; --navy: #000080; --sky: #1084d0; --field: #fff;
+  --amber: #000080; --phosphor: #c0c0c0;
+  --raised: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --pressed: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  --sunken: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+}
+body,#screen { font-family: Tahoma, "MS Sans Serif", Verdana, Arial, sans-serif; color: #000; background: var(--desk) }
+.mast { background: var(--paper); color: #000; box-shadow: var(--raised); padding: 6px max(12px,env(safe-area-inset-left)); font-size: .95rem; font-weight: bold; text-transform: none; letter-spacing: 0; border: 0 }
+.mast img { width: 24px }
+.mast .version { margin-left: auto; font-weight: normal; padding: 2px 8px; box-shadow: var(--sunken); background: var(--paper); font-size: .8rem }
+#start,#landing,.profile,.activities,.overview details,.saves,.window.sheet,.window.messagebox,#tester {
+  background: var(--paper); color: #000; border: 0; border-radius: 0; box-shadow: var(--raised), 3px 3px 0 #0000004d; padding: 3px }
+.win-title,.window .title-bar { display: flex; align-items: center; gap: 6px; background: linear-gradient(90deg,var(--navy),var(--sky)); color: #fff; font-weight: bold; padding: 4px 8px; min-height: 28px; font-size: .9rem; border: 0; text-transform: none; letter-spacing: 0 }
+.win-title img { width: 16px; height: 16px; image-rendering: pixelated }
+#start { display: grid; grid-template-columns: 1fr 1.15fr; grid-template-rows: auto 1fr; overflow: visible }
+#start > .win-title { grid-column: 1/-1 }
+#start h1,.profile h1,.activities h2,.saves h2,#landing h1,#landing h2,#tester h2 { color: var(--navy); text-transform: none; letter-spacing: -.02em; font-family: inherit }
+#start h1 em,#landing h1 em { font-style: normal; color: #800000 }
+.cover,.portrait { margin: 8px; border-radius: 0; background: #fff url(resources/icons/ZARROSIM.gif) center / 64px no-repeat; background-color: #dfdfdf; background-image: repeating-linear-gradient(45deg,#e8e8e8 0 6px,#dcdcdc 6px 12px); box-shadow: var(--sunken) }
+.cover img { filter: none }
+.profile dt,.profile header p,#start .credits,.saves p,#landing p { color: #000 }
+#start .credits { color: #404040 }
+button,.window button,#play,#start button,.window summary,#landing button,#tester button,.overview summary {
+  background: var(--paper); color: #000; border: 0; border-radius: 0; box-shadow: var(--raised); font-family: inherit; min-height: 40px; padding: 8px 14px; font-weight: normal; outline: none }
+button:active:not(:disabled),.window summary:active { box-shadow: var(--pressed); transform: none }
+#play,.window .button_ok,.messagebox .ok,#start #play,#landing .primary,#tester .primary { background: var(--paper); color: #000; font-weight: bold; box-shadow: 0 0 0 1px #000, var(--raised) }
+.window button:hover:not(:disabled),#start button:hover:not(:disabled),#landing button:hover,#tester button:hover { outline: 1px dotted #000; outline-offset: -5px }
+button:focus-visible,summary:focus-visible,a:focus-visible { outline: 1px dotted #000; outline-offset: -5px }
+button:disabled { color: #808080; text-shadow: 1px 1px #fff; opacity: 1 }
+.wall { background: #00000040 }
+.window { background: var(--paper); border-radius: 0 }
+.window .title-bar-text { color: #fff; font-size: .9rem }
+.window .title-bar-controls button.control61536 { display: grid; place-items: center; min-width: 22px; min-height: 20px; width: 22px; height: 20px; padding: 0; background: var(--paper); color: #000; box-shadow: var(--raised); border: 0 }
+.control61536::after { font-size: 16px; line-height: 1; font-weight: bold }
+.sheet-body,.messagebox .window-body { background: var(--paper) }
+.sheet-body input:not([type=checkbox],[type=radio]),.sheet-body select,#tester input { background: var(--field); color: #000; border: 0; border-radius: 0; box-shadow: var(--sunken); padding: 6px }
+.profile,.activities { padding: 14px }
+.profile header h1 { font-size: clamp(22px,3.4vw,34px) }
+.profile header p { font-size: .82rem }
+.portrait { margin: 0; min-height: 240px }
+.profile dl { display: grid; grid-template-columns: 1fr auto; gap: 4px; align-content: start }
+.profile dt,.profile dd { margin: 0; padding: 7px 8px; border: 0; box-shadow: inset -1px -1px #fff, inset 1px 1px #808080; font-size: .88rem; color: #000 }
+.profile dd { text-align: right; font-weight: bold; white-space: nowrap }
+.activities h2 { font-size: 1.3rem }
+.tiles button { min-height: 52px; font-weight: normal }
+.overview details { padding: 3px }
+.overview summary { display: block; margin: 0; box-shadow: none; font-weight: bold; background: linear-gradient(90deg,var(--navy),var(--sky)); color: #fff }
+.saves { grid-column: 1/-1; padding: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
+.saves h2,.saves p { margin: 0 0 6px }
+.saves h2 { font-size: 1.1rem }
+.saves output { color: var(--navy); font-weight: bold }
+#start section { padding: clamp(18px,4vw,40px) }
+#start button { padding: 10px 14px; min-height: 42px; margin: 0 6px 6px 0 }
+.school-stats { display:grid; grid-template-columns:1fr auto; margin:4px 0; gap:4px }
+.school-stats dd { margin:0; font-weight: bold }
+.subjects > div,.subjects .dlg_item,.school-stats .dlg_item { position:static !important; height:auto !important; width:auto !important }
+.subjects > div { display:flex; align-items:center; border-bottom:1px solid #808080; gap:8px }
+.subjects label { flex:1; cursor:pointer }
+.subjects .ss_center { color: var(--navy); border:0; font-weight: bold }
+.subjects input[type=radio] { position:absolute !important; opacity:0 }
+.subjects input:focus-visible + label { outline:1px dotted #000 }
+.garage dl { border-radius:0; background: var(--field); box-shadow: var(--sunken) }
+.app-actions { display: flex; flex-wrap: wrap; gap: 6px }
+#start #app-status { font-size: .82rem; color: var(--navy) }
+.link-button { background: none !important; box-shadow: none !important; padding: 0 !important; min-height: 0 !important; color: var(--navy); text-decoration: underline; cursor: pointer; font-size: .85rem }
+
+.mast .version { margin-left: 0 }
+.mast-tools { margin-left: auto; display: flex; align-items: center; gap: 6px }
+.mast-tools a,.mast-tools button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; min-width: 32px; padding: 4px 8px; background: var(--paper); color: #000; box-shadow: var(--raised); font-size: .8rem; font-weight: normal; text-decoration: none }
+.mast-tools a:active { box-shadow: var(--pressed) }
+.mast-tools svg { width: 16px; height: 16px; flex: none }
+.mast-tools img { width: 16px; height: 16px }
+#audio .cross,#audio.muted .waves { display: none }
+#audio.muted .cross { display: inline }
+#audio[aria-pressed=false] { box-shadow: var(--pressed) }
+.credits .tongatron img { width: .9em; height: .9em; vertical-align: -.08em; margin-right: .3em }
+@media (max-width: 480px) { .mast .version,#audio span { display: none } }
+
+.window .button_ok,.window .button_cancel { background: var(--paper) !important; box-shadow: var(--raised) !important; min-height: 40px !important; padding: 8px 14px !important; display: inline-flex; align-items: center; justify-content: center; gap: 8px }
+.window .button_ok { box-shadow: 0 0 0 1px #000, var(--raised) !important }
+.window .button_ok:active,.window .button_cancel:active { box-shadow: var(--pressed) !important }
+.window .button_ok::before { content: '✔'; color: #008000; font-size: 1.25em; font-weight: bold; line-height: 1 }
+.window .button_cancel::before { content: '✖'; color: #c00000; font-size: 1.1em; line-height: 1 }
+
+/* Landing page: solo al primo accesso, riapribile da "Cos'è Tabboz Simulator?". */
+#landing { max-width: 1000px; margin: min(4vh,40px) auto }
+#landing[hidden] { display: none }
+#landing .landing-body { padding: clamp(16px,3.5vw,36px); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(16px,3vw,32px); align-items: start }
+#landing h1 { margin: 0 0 6px; font-size: clamp(36px,6vw,64px); line-height: .95 }
+#landing .tagline { font-size: 1.05rem; line-height: 1.5; margin: 0 0 16px }
+#landing h2 { font-size: 1.05rem; margin: 18px 0 6px }
+#landing p,#landing li { line-height: 1.55; font-size: .95rem }
+#landing ul { padding-left: 1.2em; margin: 0 }
+#landing figure { margin: 0; padding: 4px; background: #fff; box-shadow: var(--sunken) }
+#landing figure img { display: block; width: 100%; height: auto }
+#landing figcaption { font-size: .78rem; padding: 6px 4px 2px; color: #404040 }
+#landing .features { grid-column: 1/-1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 0; padding: 0; list-style: none }
+#landing .features li { padding: 10px 12px; box-shadow: inset -1px -1px #fff, inset 1px 1px #808080; display: flex; gap: 10px; align-items: center; font-size: .88rem }
+#landing .features img { width: 32px; height: 32px; image-rendering: pixelated; flex: none }
+#landing .cta { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+#landing .cta .primary { padding: 12px 24px; font-size: 1.05rem }
+#landing .credits { grid-column: 1/-1; font-size: .78rem; color: #404040; margin: 0 }
+@media (max-width: 700px) {
+  #start { grid-template-columns: minmax(0,1fr) }
+  #landing .landing-body { grid-template-columns: minmax(0,1fr) }
+  #landing .features { grid-template-columns: minmax(0,1fr) }
+  .profile dl { grid-template-columns: 1fr auto }
+}
+
+/* Modalità tester (nascosta: #tester o 5 tocchi sulla barra in alto). */
+#tester-toggle { position: fixed; right: max(12px,env(safe-area-inset-right)); bottom: max(12px,env(safe-area-inset-bottom)); z-index: 9999; min-height: 36px; padding: 6px 12px; font-size: .8rem; font-weight: bold; color: var(--navy) }
+#tester { width: min(460px,94vw); max-height: 90svh; overflow: auto; padding: 0 }
+#tester form { padding: 14px }
+#tester::backdrop { background: #00000055 }
+#tester h2 { margin: -14px -14px 12px; padding: 6px 10px; font-size: .95rem; color: #fff; background: linear-gradient(90deg,var(--navy),var(--sky)) }
+#tester p { margin: 0 0 12px; font-size: .85rem; line-height: 1.45 }
+#tester .levels,#tester .quick,#tester .row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px }
+#tester .fields { display: grid; gap: 6px; margin-bottom: 12px }
+#tester label { font: inherit; font-size: .88rem; display: grid; grid-template-columns: 1fr 9.5em; align-items: center; gap: 8px }
+#tester output { display: block; color: #800000; font-size: .85rem; margin-bottom: 8px }
+#tester .off { margin-left: auto }
+
+/* Adatta allo schermo: su computer tutto in una schermata senza scroll. */
+html,body { height: 100% }
+body { display: flex; flex-direction: column; min-height: 100svh }
+.mast { flex: none; position: sticky; top: 0; z-index: 50 }
+#screen { flex: 1; min-height: 0 }
+@media (min-width: 701px) and (min-height: 520px) {
+  body { height: 100svh; overflow: hidden }
+  #screen { padding: clamp(8px,1.6vh,20px) clamp(10px,2vw,28px); overflow: auto; display: flex; flex-direction: column }
+  #start,#landing { margin: auto; max-height: 100%; width: 100%; overflow: hidden }
+  #landing { display: flex; flex-direction: column; max-width: min(1180px,100%) }
+  #landing .landing-body { flex: 1; min-height: 0; overflow: auto; padding: clamp(12px,2.2vh,28px) clamp(16px,2.4vw,32px); gap: clamp(8px,1.6vh,20px) clamp(16px,2.4vw,32px) }
+  #landing h1 { font-size: clamp(30px,6.4vh,60px) }
+  #landing .tagline { font-size: clamp(.9rem,2vh,1.05rem); margin-bottom: 6px }
+  #landing h2 { margin: clamp(6px,1.4vh,16px) 0 4px; font-size: clamp(.9rem,1.9vh,1.05rem) }
+  #landing p,#landing li { font-size: clamp(.8rem,1.75vh,.95rem); line-height: 1.45; margin: 0 0 6px }
+  #landing figure img { max-height: 48vh; object-fit: contain }
+  #landing .features li { padding: clamp(6px,1vh,10px) 12px; font-size: clamp(.78rem,1.6vh,.88rem) }
+  #landing .features img { width: clamp(22px,4vh,32px); height: auto }
+  #start { max-width: min(1000px,100%) }
+  #start .cover { min-height: 0 }
+  .window.dashboard { flex: 1; min-height: 0; display: flex !important; flex-direction: column; margin: 0 auto !important; max-height: 100% }
+  .window.dashboard > .title-bar { flex: none }
+  .overview { flex: 1; min-height: 0; align-items: stretch }
+  .window.dashboard { width: min(1280px,100%) !important }
+  .profile { grid-template-rows: auto minmax(0,1fr) }
+  .profile .portrait { height: 100%; max-height: none }
+  .profile dl { align-content: start }
+  .profile dt,.profile dd { display: flex; align-items: center }
+  .profile dd { justify-content: flex-end }
+  .overview { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); grid-template-rows: minmax(0,1fr) auto; gap: clamp(8px,1.4vh,16px) }
+  .profile { grid-row: 1; grid-column: 1; min-height: 0; padding: clamp(8px,1.6vh,14px); gap: clamp(8px,1.4vh,14px) }
+  .activities { grid-row: 1; grid-column: 2; min-height: 0; padding: clamp(8px,1.6vh,14px); display: flex; flex-direction: column }
+  .activities h2 { margin: 0 0 clamp(6px,1.4vh,14px) }
+  .activities .tiles { flex: 1; grid-auto-rows: 1fr }
+  .tiles button { min-height: 0 }
+  .portrait { min-height: 0 }
+  .portrait { overflow: hidden }
+  .dashboard .portrait canvas.dlg_item { height: 96% !important; width: auto !important; max-width: 100%; object-fit: contain }
+  .profile header h1 { font-size: clamp(20px,4vh,34px); margin: 2px 0 }
+  .profile dt,.profile dd { padding: clamp(3px,.8vh,7px) 8px }
+  .saves { grid-row: 2; grid-column: 1; padding: 8px 12px; gap: 6px 12px }
+  .saves h2 { font-size: 1rem; margin: 0 }
+  .saves p { font-size: .82rem; margin: 0 }
+  .saves button { min-height: 34px; padding: 5px 12px }
+  .overview details { grid-row: 2; grid-column: 2; position: relative; align-self: stretch }
+  .overview summary { height: 100%; display: flex; align-items: center }
+  .overview details[open] .commands { position: absolute; right: 0; bottom: calc(100% + 4px); width: min(560px,92vw); max-height: 70vh; overflow: auto; background: var(--paper); box-shadow: var(--raised), 3px 3px 0 #0000004d; padding: 12px; z-index: 20 }
+}
+@media (max-width: 700px) {
+  #screen { padding: 8px }
+  .mast { padding-block: 4px }
+  .profile,.activities { padding: 10px }
+  .profile { grid-template-columns: minmax(96px,.75fr) minmax(0,1.25fr); gap: 8px }
+  .profile header h1 { font-size: 22px; margin: 2px 0 }
+  .portrait { min-height: 0; height: 100% ; max-height: 240px }
+  .profile dt,.profile dd { padding: 4px 6px; font-size: .8rem }
+  .activities h2 { font-size: 1.05rem; margin: 0 0 8px }
+  .tiles { gap: 6px }
+  .tiles button { min-height: 46px; padding: 4px 8px }
+  .saves { padding: 10px; gap: 6px }
+  .saves h2 { font-size: .95rem }
+  .saves p { font-size: .8rem }
+  #landing { margin: 0 }
+  #landing figure img { max-height: 34svh; object-fit: contain }
+}
+
+/* Guida e banner di installazione come app. */
+#install-guide { width: min(440px,94vw); padding: 0; border: 0; background: var(--paper); box-shadow: var(--raised), 4px 4px 0 #0000004d }
+#install-guide::backdrop { background: #00000055 }
+#install-guide form { padding: 14px }
+#install-guide h2 { margin: -14px -14px 12px; padding: 6px 10px; font-size: .95rem; color: #fff; background: linear-gradient(90deg,var(--navy),var(--sky)) }
+#install-guide p { margin: 0 0 10px; font-size: .9rem; line-height: 1.45 }
+#install-guide ol { margin: 0 0 14px; padding: 10px 10px 10px 2em; background: var(--field); box-shadow: var(--sunken); line-height: 1.5; font-size: .92rem }
+#install-guide li + li { margin-top: 8px }
+#install-guide svg { width: 1.1em; height: 1.1em; vertical-align: -.2em; color: #0a64d8 }
+#install-guide .row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end }
+#install-banner { position: fixed; left: 8px; right: 8px; bottom: max(8px,env(safe-area-inset-bottom)); z-index: 9000; display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--paper); box-shadow: var(--raised), 3px 3px 0 #0000004d }
+#install-banner[hidden] { display: none }
+#install-banner img { width: 40px; height: 40px; flex: none }
+#install-banner p { margin: 0; flex: 1; font-size: .82rem; line-height: 1.3 }
+#install-banner button { min-height: 40px; padding: 6px 10px; font-size: .85rem }
+#install-banner .primary { font-weight: bold; box-shadow: 0 0 0 1px #000, var(--raised) }
+#tester-toggle { bottom: max(64px,env(safe-area-inset-bottom)) }
+.dashboard .title-bar-text { font-size: 0 !important }
+.dashboard .title-bar-text::after { content: 'Tamarro Simulator 2027'; font-size: .9rem }

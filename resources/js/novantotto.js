@@ -259,6 +259,9 @@
     // Change the active window
     function setActiveWindow(hWnd) {
         _activeWindowHwnd = hWnd;
+        document.querySelectorAll('#screen > .window').forEach(win => {
+            win.inert = win.id !== 'win' + hWnd;
+        });
         // Add 'inactive' class to other windows
         document.querySelectorAll(".title-bar").forEach(element => {
             if (!element.classList.contains("inactive")) {
@@ -269,6 +272,13 @@
         const element = document.querySelector(`#win${hWnd} .title-bar`);
         if (element != null) {
             element.classList.remove("inactive");
+            const win = element.closest('.window');
+            queueMicrotask(() => {
+                if (!win.isConnected || win.inert || win.contains(document.activeElement)) return;
+                const button = [...win.querySelectorAll('.ok,.button_ok,button:not(:disabled)')]
+                    .find(control => control.getClientRects().length);
+                button?.focus({preventScroll:true});
+            });
         }
     };
 
@@ -369,7 +379,9 @@
                 control.value = UTF8ToString(lpString);
             }
         } else {
-            control.innerText = UTF8ToString(lpString);
+            const value = UTF8ToString(lpString);
+            control.innerText = value;
+            control.toggleAttribute("data-blank", !value.trim());
         }
         return true;
     }
@@ -451,6 +463,10 @@
         win.id = 'win' + hWnd;
         // Add to the screen
         const destination = document.getElementById('screen');
+        const top = Array.from(destination.querySelectorAll('.window'), w => Number(w.style.zIndex));
+        const layer = Math.max(0, ...top) + 1;
+        wall.style.zIndex = layer;
+        win.style.zIndex = layer + 1;
         destination.appendChild(wall);
         destination.appendChild(win);
         // Set window position
@@ -550,6 +566,7 @@
         setActiveWindow(hWnd);
         // Add menu
         addMainMenu(win);
+        modernDialog(win, dialog);
         // Allocate a control for each child
         win.querySelectorAll('.dlg_item').forEach(element => {
             const hMenu = Number(element.className.match(/\d+/));
@@ -630,8 +647,9 @@
     function calculateClickPosition(event) {
         // Get click position
         const rect = event.target.getBoundingClientRect();
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
+        const canvas = event.target instanceof HTMLCanvasElement;
+        const x = (event.clientX - rect.left) * (canvas ? event.target.width / rect.width : 1);
+        const y = (event.clientY - rect.top) * (canvas ? event.target.height / rect.height : 1);
         // low-order word specifies the x-coordinate, high-order word specifies the y-coordinate
         return ((y & 0xffff) << 16) + (x & 0xffff);
     }
@@ -649,38 +667,32 @@
     }
 
     function eventHandler(event) {
-        console.log(event);
-        const match = event.target.className.match(/\d+/);
-        switch (event.type) {
-            case 'click':
-                if (match) {
-                    const message = WM_COMMAND;
-                    const wParam = Number(match[0]);
-                    const lParam = calculateClickPosition(event);
-                    _PostMessage(_activeWindowHwnd, message, wParam, lParam);
-                }
-                break;
-            case 'input':
-                if (match && !isCheckbox(event.target)) {
-                    const message = WM_COMMAND;
-                    const wParam = Number(match[0]);
-                    const lParam = 0;
-                    _PostMessage(_activeWindowHwnd, message, wParam, lParam);
-                }
-                break;
-            case 'keydown':
-                if (event.keyCode == 27) { // ESC
-                    const message = WM_KEYDOWN;
-                    const wParam = VK_ESCAPE;
-                    const lParam = 0;
-                    _PostMessage(_activeWindowHwnd, message, wParam, lParam);
-                } else if (event.target.nodeName == "BUTTON" && event.keyCode == 13 && match) { // Enter
-                    const message = WM_COMMAND;
-                    const wParam = Number(match[0]);
-                    const lParam = 0;
-                    _PostMessage(_activeWindowHwnd, message, wParam, lParam);
-                }
-                break;
+        const target = event.target;
+        const win = target.closest('.window');
+        if (!win || win.inert || win.id !== 'win' + _activeWindowHwnd) return;
+
+        if (event.type === 'keydown') {
+            if (event.key !== 'Escape' || event.repeat) return;
+            event.preventDefault();
+            if (win.classList.contains('messagebox')) {
+                const choice = [...win.querySelectorAll('.cancel,.control7,.ok')]
+                    .find(button => button.getClientRects().length);
+                choice?.click();
+                return;
+            }
+            _PostMessage(_activeWindowHwnd, WM_KEYDOWN, VK_ESCAPE, 0);
+        } else {
+            const match = String(target.className).match(/(?:^|\s)(?:control|menu)(\d+)\b/);
+            if (!match || (event.type === 'input' && target.matches('[type=checkbox],[type=radio]'))) return;
+            let command = Number(match[1]);
+            if (win.classList.contains('messagebox') && command === 61536) {
+                const choice = [...win.querySelectorAll('.cancel,.control7,.ok')]
+                    .find(button => button.getClientRects().length);
+                choice?.click();
+                return;
+            }
+            _PostMessage(_activeWindowHwnd, WM_COMMAND, command,
+                event.type === 'click' ? calculateClickPosition(event) : 0);
         }
         stopWaiting();
     }

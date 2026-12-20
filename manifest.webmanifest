@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Tamarro Simulator 2027",
+  "short_name": "Tamarro 2027",
+  "version": "1.9",
+  "lang": "it",
+  "description": "La versione di Tabboz Simulator rifatta per web e telefono. Scuola, scooter e discoteca nel simulatore di tamarro. Gioca offline e riprendi la partita sul tuo dispositivo.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#008080",
+  "background_color": "#c0c0c0",
+  "icons": [
+    {"src":"app/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"app/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"app/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
