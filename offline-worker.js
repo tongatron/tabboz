@@ -3,7 +3,12 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     for (let i = 0; i < FILES.length; i += 12) {
-      await cache.addAll(FILES.slice(i, i + 12).map(path => new Request(path, {cache:'reload'})));
+      // Scarica path?v=versione (mai una copia vecchia in cache) e lo salva sotto l'indirizzo normale.
+      await Promise.all(FILES.slice(i, i + 12).map(async path => {
+        const response = await fetch(new Request(path + '?v=' + VERSIONS[path], {cache: 'reload'}));
+        if (!response.ok) throw new Error(path + ' ' + response.status);
+        await cache.put(new URL(path, self.registration.scope).href, response);
+      }));
     }
   })());
 });
