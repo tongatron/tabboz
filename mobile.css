@@ -305,3 +305,18 @@ body { display: flex; flex-direction: column; min-height: 100svh }
 #tester-toggle { bottom: max(64px,env(safe-area-inset-bottom)) }
 .dashboard .title-bar-text { font-size: 0 !important }
 .dashboard .title-bar-text::after { content: 'Tamarro Simulator 2027'; font-size: .9rem }
+
+/* Condividi il tuo status. */
+.profile header { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px }
+.profile header p,.profile header h1 { grid-column: 1 }
+.profile header .share-status { grid-column: 2; grid-row: 1 / span 2; font-weight: bold; min-height: 38px; padding: 6px 12px; font-size: .85rem }
+.profile header .share-status::before { content: '📸 ' }
+#status-share { width: min(560px,94vw); max-height: 94svh; overflow: auto; padding: 0; border: 0; background: var(--paper); box-shadow: var(--raised), 4px 4px 0 #0000004d }
+#status-share::backdrop { background: #00000066 }
+#status-share form { padding: 12px }
+#status-share h2 { margin: -12px -12px 10px; padding: 6px 10px; font-size: .95rem; color: #fff; background: linear-gradient(90deg,var(--navy),var(--sky)) }
+#status-share img { display: block; width: 100%; max-height: 62svh; object-fit: contain; box-shadow: var(--sunken); background: #fff; margin-bottom: 10px }
+#status-share .row { display: flex; flex-wrap: wrap; gap: 6px }
+#status-share .primary { font-weight: bold; box-shadow: 0 0 0 1px #000, var(--raised) }
+#status-share output { display: block; margin-top: 8px; color: var(--navy); font-size: .85rem }
+@media (max-width: 700px) { .profile header .share-status { font-size: .78rem; padding: 4px 8px; min-height: 34px } }

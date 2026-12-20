@@ -37,6 +37,11 @@ function dashboard(win, body) {
   panel.querySelector('header p').append(' · ', control(157));
   panel.querySelector('h1').append(control(102));
   panel.querySelector('.portrait').append(control(103));
+  const shareStatus = document.createElement('button');
+  shareStatus.className = 'share-status';
+  shareStatus.textContent = 'Condividi il tuo status';
+  shareStatus.onclick = () => window.tamarroStatus?.open();
+  panel.querySelector('header').append(shareStatus);
   const stats = panel.querySelector('dl');
   for (const [label, ids] of [['Soldi',[105]],['Reputazione',[152]],['Figosità',[151]],['Profitto scolastico',[153]],['Scooter',[150,156]],['Relazione',[155,154]]]) {
     const term = document.createElement('dt');
