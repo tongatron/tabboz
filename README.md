@@ -2,9 +2,9 @@
 
 <img src="resources/icons/SCOOTER.gif" width="64" alt="">
 
-# Tabboz Simulator 1.9
+# Tamarro Simulator 2027
 
-**Il simulatore di vita da tamarro di fine anni '90, di nuovo giocabile su telefono e computer.**
+**La versione di Tabboz Simulator, il simulatore di vita da tamarro di fine anni '90, con l'interfaccia rivista per il web e il telefono.**
 
 [![Versione](https://img.shields.io/badge/versione-1.9-000080?style=flat-square)](https://github.com/tongatron/tabboz)
 [![Licenza GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0-008080?style=flat-square)](LICENSE)
@@ -23,13 +23,15 @@
 
 ## Cos'è
 
+Tamarro Simulator 2027 è la versione di Tabboz Simulator con l'interfaccia rivista per web e telefono.
+
 Tabboz Simulator è un gioco per Windows uscito tra il 1997 e il 2000, firmato **Obscured Truckware**
 (Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri). Sei un ragazzo di provincia con 10.000 lire
 in tasca: devi sopravvivere a scuola, famiglia e compagnia, comprarti lo scooter giusto e farti vedere in discoteca.
 
 Andrea Bonomi lo ha portato nel browser compilando il codice C originale in WebAssembly con
-[Novantotto](https://github.com/andreax79/novantotto). Questa versione 1.9 parte da quel port e lo rende
-comodo da giocare anche sul telefono, senza toccare il motore di gioco.
+[Novantotto](https://github.com/andreax79/novantotto). Tamarro Simulator 2027 parte da quel port e ne rifà l'interfaccia
+per renderlo comodo da giocare nel browser e sul telefono, senza toccare il motore di gioco.
 
 ## Come si gioca
 
@@ -43,12 +45,12 @@ comodo da giocare anche sul telefono, senza toccare il motore di gioco.
 
 Il gioco salva da solo a ogni cambio di giornata, oppure quando chiudi la partita dal menu.
 
-## Novità della versione 1.9
+## Cosa cambia in Tamarro Simulator 2027 (versione 1.9)
 
 - **Stile Windows 98**: finestre grigie in rilievo, barre del titolo blu e pulsanti con la spunta verde, come nell'originale.
-- **Pensato anche per il telefono**: schermata del personaggio, attività e finestre si adattano allo schermo.
+- **A misura di schermo**: su computer tutto in una schermata senza scroll, sul telefono finestre e pulsanti a misura di dito.
 - **Si gioca offline**: dopo il primo caricamento il gioco funziona anche senza connessione.
-- **Installabile come app**: icona sulla schermata Home e apertura a schermo intero.
+- **Installabile come app**: icona sulla schermata Home e apertura a schermo intero, con una guida passo passo per iPhone e Android.
 - **Audio on/off**: un pulsante nella barra in alto spegne i suoni e ricorda la scelta.
 - **Pagina di benvenuto**: al primo accesso spiega il gioco, poi si va dritti alla partita.
 - **Copia del salvataggio**: una copia di riserva della partita, da ripristinare dalla schermata iniziale.
@@ -100,7 +102,7 @@ make format  # formatta il codice C
 - **Gioco originale**: Obscured Truckware, 1997–2000 (Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri)
 - **Port WebAssembly**: [Andrea Bonomi](https://github.com/andreax79/tabboz) con [Novantotto](https://github.com/andreax79/novantotto)
 - **Stile Windows 98**: ispirato a [98.css](https://github.com/jdan/98.css) di Jordan Scales
-- **Versione 1.9**: <img src="app/tongatron.svg" width="12" alt=""> [tongatron.org](https://tongatron.org/)
+- **Tamarro Simulator 2027**: <img src="app/tongatron.svg" width="12" alt=""> [tongatron.org](https://tongatron.org/)
 
 ## Licenza
 
