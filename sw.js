@@ -1,4 +1,4 @@
-const CACHE = "tabboz-2fcf16aed762ae1f";
+const CACHE = "tabboz-d6086abf4d619d52";
 const FILES = [
   "index.html",
   "mobile.css",
@@ -14,6 +14,7 @@ const FILES = [
   "app/icon-512.png",
   "app/originale.jpg",
   "app/pwa.js",
+  "app/status.js",
   "app/tester.js",
   "app/tongatron.svg",
   "resources/js/novantotto.js",
