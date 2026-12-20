@@ -6,3 +6,6 @@
 *.bak
 *.BAK
 /novantotto
+
+# Documenti di lavoro locali, non pubblicati
+/analisi/
