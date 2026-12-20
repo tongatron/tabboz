@@ -2,7 +2,7 @@
 // La partita viaggia compressa dopo il #, che il browser non manda mai al server.
 (() => {
   const ROOT = 'HKEY_CURRENT_USER\\Software\\Obscured Truckware\\Tabboz Simulator 32';
-  const SITE = 'https://tamarrosimulator2027.tongatron.org/';
+  const SITE = 'https://tabbozsimulator2.tongatron.org/';
   const TAG = '#partita=';
   const gameKeys = () => Object.keys(localStorage).filter(k => k === ROOT || k.startsWith(ROOT + '\\'));
   const hasSave = () => { try { return localStorage.getItem(ROOT + '\\City') !== null; } catch { return false; } };
@@ -99,7 +99,7 @@
     const send = d.querySelector('.send');
     send.hidden = !navigator.share;
     send.onclick = async () => {
-      try { await navigator.share({ title: 'La mia partita a Tamarro Simulator 2027', text: 'Apri per continuare la partita:', url: link }); }
+      try { await navigator.share({ title: 'La mia partita a Tabboz Simulator', text: 'Apri per continuare la partita:', url: link }); }
       catch (e) { if (e.name !== 'AbortError') out.textContent = 'Invio non riuscito: copia il link.'; }
     };
     d.querySelector('.copy').onclick = async () => {
@@ -109,7 +109,7 @@
     d.querySelector('.qr-toggle').onclick = () => {
       const box = d.querySelector('.qr'), show = box.hidden;
       if (show) {
-        try { d.querySelector('.qr-code').innerHTML = window.tamarroQR.toSVG(link); }
+        try { d.querySelector('.qr-code').innerHTML = window.tabbozQR.toSVG(link); }
         catch { d.querySelector('.qr-code').textContent = 'La partita è troppo grande per un QR code: usa il link.'; }
       }
       box.hidden = !show;
@@ -118,7 +118,7 @@
     d.showModal();
   }
 
-  window.tamarroTransfer = { open: openSend, makeLink, readLink };
+  window.tabbozTransfer = { open: openSend, makeLink, readLink };
 
   // Pulsante anche nella schermata iniziale, se c'è una partita salvata; poi eventuale import.
   document.addEventListener('DOMContentLoaded', () => {

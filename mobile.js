@@ -40,7 +40,7 @@ function dashboard(win, body) {
   const shareStatus = document.createElement('button');
   shareStatus.className = 'share-status';
   shareStatus.textContent = 'Condividi il tuo status';
-  shareStatus.onclick = () => window.tamarroStatus?.open();
+  shareStatus.onclick = () => window.tabbozStatus?.open();
   panel.querySelector('header').append(shareStatus);
   const stats = panel.querySelector('dl');
   for (const [label, ids] of [['Soldi',[105]],['Reputazione',[152]],['Figosità',[151]],['Profitto scolastico',[153]],['Scooter',[150,156]],['Relazione',[155,154]]]) {
@@ -126,7 +126,7 @@ function savePanel() {
   const panel = document.createElement('section');
   panel.className = 'saves';
   panel.innerHTML = '<div><h2>Disco locale</h2><p>Il gioco registra i progressi su questo browser a ogni cambio di giornata.</p></div><button>Copia ultimo salvataggio</button><button class="transfer">Gioca su un altro dispositivo</button><output aria-live="polite"></output>';
-  panel.querySelector('.transfer').onclick = () => window.tamarroTransfer?.open();
+  panel.querySelector('.transfer').onclick = () => window.tabbozTransfer?.open();
   panel.querySelector('button').onclick = () => {
     const output = panel.querySelector('output');
     try {
