@@ -1,3 +1,13 @@
+## Interfaccia mobile
+
+Variante web di Tabboz Simulator basata sul port di Andrea Bonomi (commit `142fa7d`).
+Il frontend usa HTML, CSS e JavaScript e carica il motore WebAssembly incluso nel repository.
+Le modifiche di presentazione sono in `index.html`, `mobile.css`, `mobile.js` e nell’adattatore Novantotto.
+
+Dalla directory del repository, avviare `python3 -m http.server 8765 --bind 127.0.0.1` e aprire
+[la pagina locale](http://127.0.0.1:8765/). I percorsi delle risorse sono relativi per consentire anche
+la pubblicazione sotto il percorso di un progetto GitHub Pages.
+
 <div align="center">
   <a href="https://andreax79.github.io/tabboz/" target="_blank"><img alt="Tabboz Simulator" src="https://github.com/andreax79/tabboz/assets/1288154/64269165-8958-4f3a-945a-82c3ffffd4de"/></a>
 </div>
