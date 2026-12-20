@@ -95,50 +95,127 @@ body { font-family: system-ui, sans-serif }
 .garage dd .dlg_item[data-blank]::after { content: '—'; color: #78816e }
 .profile dt .dlg_item { text-align: left }
 
-/* Home computer: phosphor lettering, blue display and hard-edged keys. */
+/* Windows 98 chiaro: finestre grigie in rilievo, barre del titolo blu, campi incassati. */
 :root {
-  color-scheme: dark; --ink: #eff5ff; --paper: #10193b; --panel: #192456;
-  --line: #566aab; --acid: #9dc8ff; --phosphor: #a7f9d1; --amber: #ffcd72;
+  color-scheme: light; --ink: #000; --paper: #c0c0c0; --panel: #c0c0c0; --line: #808080;
+  --desk: #008080; --navy: #000080; --sky: #1084d0; --field: #fff;
+  --amber: #000080; --phosphor: #c0c0c0;
+  --raised: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --pressed: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  --sunken: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
 }
-body,#screen { font-family: ui-monospace, Menlo, Consolas, monospace; background: repeating-linear-gradient(0deg,#10193b 0 3px,#111b40 3px 4px) }
-.mast,.window .title-bar { background: #273b80; border-bottom: 2px solid #90abec; color: white; text-transform: uppercase; letter-spacing: .07em }
-.mast { font-size: .95rem }
-#start,.profile,.activities,.overview details,.saves,.window.sheet,.window.messagebox { border: 2px solid var(--line); border-radius: 0; box-shadow: 4px 4px 0 #070e24 }
-.cover,.portrait { border-radius: 0; background-color: #5478b7; background-image: repeating-linear-gradient(0deg,transparent 0 3px,#364f82 3px 4px) }
-#start h1,.profile h1,.activities h2,.saves h2 { color: var(--phosphor); text-transform: uppercase; letter-spacing: -.06em }
-#start h1 em { font-style: normal; color: var(--amber) }
-.profile dt,.profile header p,#start .credits,.saves p { color: #b6c8ec }
-.window button,#play,#start button,.window summary { border: 1px solid #839acc; border-radius: 0; background: #273968; color: white; font-family: inherit }
-#play,.window .button_ok,.messagebox .ok,#start #play { color: #172349; background: var(--phosphor); font-weight: bold }
-.window button:hover:not(:disabled),#start button:hover:not(:disabled) { outline: 2px solid var(--amber); outline-offset: -2px }
-.saves { grid-column: 1/-1; background: var(--panel); padding: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
+body,#screen { font-family: Tahoma, "MS Sans Serif", Verdana, Arial, sans-serif; color: #000; background: var(--desk) }
+.mast { background: var(--paper); color: #000; box-shadow: var(--raised); padding: 6px max(12px,env(safe-area-inset-left)); font-size: .95rem; font-weight: bold; text-transform: none; letter-spacing: 0; border: 0 }
+.mast img { width: 24px }
+.mast .version { margin-left: auto; font-weight: normal; padding: 2px 8px; box-shadow: var(--sunken); background: var(--paper); font-size: .8rem }
+#start,#landing,.profile,.activities,.overview details,.saves,.window.sheet,.window.messagebox,#tester {
+  background: var(--paper); color: #000; border: 0; border-radius: 0; box-shadow: var(--raised), 3px 3px 0 #0000004d; padding: 3px }
+.win-title,.window .title-bar { display: flex; align-items: center; gap: 6px; background: linear-gradient(90deg,var(--navy),var(--sky)); color: #fff; font-weight: bold; padding: 4px 8px; min-height: 28px; font-size: .9rem; border: 0; text-transform: none; letter-spacing: 0 }
+.win-title img { width: 16px; height: 16px; image-rendering: pixelated }
+#start { display: grid; grid-template-columns: 1fr 1.15fr; grid-template-rows: auto 1fr; overflow: visible }
+#start > .win-title { grid-column: 1/-1 }
+#start h1,.profile h1,.activities h2,.saves h2,#landing h1,#landing h2,#tester h2 { color: var(--navy); text-transform: none; letter-spacing: -.02em; font-family: inherit }
+#start h1 em,#landing h1 em { font-style: normal; color: #800000 }
+.cover,.portrait { margin: 8px; border-radius: 0; background: #fff url(resources/icons/ZARROSIM.gif) center / 64px no-repeat; background-color: #dfdfdf; background-image: repeating-linear-gradient(45deg,#e8e8e8 0 6px,#dcdcdc 6px 12px); box-shadow: var(--sunken) }
+.cover img { filter: none }
+.profile dt,.profile header p,#start .credits,.saves p,#landing p { color: #000 }
+#start .credits { color: #404040 }
+button,.window button,#play,#start button,.window summary,#landing button,#tester button,.overview summary {
+  background: var(--paper); color: #000; border: 0; border-radius: 0; box-shadow: var(--raised); font-family: inherit; min-height: 40px; padding: 8px 14px; font-weight: normal; outline: none }
+button:active:not(:disabled),.window summary:active { box-shadow: var(--pressed); transform: none }
+#play,.window .button_ok,.messagebox .ok,#start #play,#landing .primary,#tester .primary { background: var(--paper); color: #000; font-weight: bold; box-shadow: 0 0 0 1px #000, var(--raised) }
+.window button:hover:not(:disabled),#start button:hover:not(:disabled),#landing button:hover,#tester button:hover { outline: 1px dotted #000; outline-offset: -5px }
+button:focus-visible,summary:focus-visible,a:focus-visible { outline: 1px dotted #000; outline-offset: -5px }
+button:disabled { color: #808080; text-shadow: 1px 1px #fff; opacity: 1 }
+.wall { background: #00000040 }
+.window { background: var(--paper); border-radius: 0 }
+.window .title-bar-text { color: #fff; font-size: .9rem }
+.window .title-bar-controls button.control61536 { display: grid; place-items: center; min-width: 22px; min-height: 20px; width: 22px; height: 20px; padding: 0; background: var(--paper); color: #000; box-shadow: var(--raised); border: 0 }
+.control61536::after { font-size: 16px; line-height: 1; font-weight: bold }
+.sheet-body,.messagebox .window-body { background: var(--paper) }
+.sheet-body input:not([type=checkbox],[type=radio]),.sheet-body select,#tester input { background: var(--field); color: #000; border: 0; border-radius: 0; box-shadow: var(--sunken); padding: 6px }
+.profile,.activities { padding: 14px }
+.profile header h1 { font-size: clamp(22px,3.4vw,34px) }
+.profile header p { font-size: .82rem }
+.portrait { margin: 0; min-height: 240px }
+.profile dl { display: grid; grid-template-columns: 1fr auto; gap: 4px; align-content: start }
+.profile dt,.profile dd { margin: 0; padding: 7px 8px; border: 0; box-shadow: inset -1px -1px #fff, inset 1px 1px #808080; font-size: .88rem; color: #000 }
+.profile dd { text-align: right; font-weight: bold; white-space: nowrap }
+.activities h2 { font-size: 1.3rem }
+.tiles button { min-height: 52px; font-weight: normal }
+.overview details { padding: 3px }
+.overview summary { display: block; margin: 0; box-shadow: none; font-weight: bold; background: linear-gradient(90deg,var(--navy),var(--sky)); color: #fff }
+.saves { grid-column: 1/-1; padding: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
 .saves h2,.saves p { margin: 0 0 6px }
-.saves output { color: var(--phosphor) }
-#start button { padding: 12px; min-height: 44px; margin-right: 8px }
-.wall { background: #070d26ab }
+.saves h2 { font-size: 1.1rem }
+.saves output { color: var(--navy); font-weight: bold }
+#start section { padding: clamp(18px,4vw,40px) }
+#start button { padding: 10px 14px; min-height: 42px; margin: 0 6px 6px 0 }
 .school-stats { display:grid; grid-template-columns:1fr auto; margin:4px 0; gap:4px }
-.school-stats dd { margin:0 }
+.school-stats dd { margin:0; font-weight: bold }
 .subjects > div,.subjects .dlg_item,.school-stats .dlg_item { position:static !important; height:auto !important; width:auto !important }
-.subjects > div { display:flex; align-items:center; border-bottom:1px solid var(--line); gap:8px }
+.subjects > div { display:flex; align-items:center; border-bottom:1px solid #808080; gap:8px }
 .subjects label { flex:1; cursor:pointer }
-.subjects .ss_center { color:var(--amber); border:0 }
+.subjects .ss_center { color: var(--navy); border:0; font-weight: bold }
 .subjects input[type=radio] { position:absolute !important; opacity:0 }
-.subjects input:focus-visible + label { outline:2px solid var(--amber) }
-.garage dl { border-radius:0 }
-.window .title-bar-controls button.control61536 { border:1px solid var(--line); background: #192456 }
+.subjects input:focus-visible + label { outline:1px dotted #000 }
+.garage dl { border-radius:0; background: var(--field); box-shadow: var(--sunken) }
 .app-actions { display: flex; flex-wrap: wrap; gap: 6px }
-#start #app-status { font-size: .82rem; color: var(--phosphor) }
+#start #app-status { font-size: .82rem; color: var(--navy) }
+.link-button { background: none !important; box-shadow: none !important; padding: 0 !important; min-height: 0 !important; color: var(--navy); text-decoration: underline; cursor: pointer; font-size: .85rem }
+
+.mast .version { margin-left: 0 }
+.mast-tools { margin-left: auto; display: flex; align-items: center; gap: 6px }
+.mast-tools a,.mast-tools button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; min-width: 32px; padding: 4px 8px; background: var(--paper); color: #000; box-shadow: var(--raised); font-size: .8rem; font-weight: normal; text-decoration: none }
+.mast-tools a:active { box-shadow: var(--pressed) }
+.mast-tools svg { width: 16px; height: 16px; flex: none }
+.mast-tools img { width: 16px; height: 16px }
+#audio .cross,#audio.muted .waves { display: none }
+#audio.muted .cross { display: inline }
+#audio[aria-pressed=false] { box-shadow: var(--pressed) }
+.credits .tongatron img { width: .9em; height: .9em; vertical-align: -.08em; margin-right: .3em }
+@media (max-width: 480px) { .mast .version,#audio span { display: none } }
+
+.window .button_ok,.window .button_cancel { background: var(--paper) !important; box-shadow: var(--raised) !important; min-height: 40px !important; padding: 8px 14px !important; display: inline-flex; align-items: center; justify-content: center; gap: 8px }
+.window .button_ok { box-shadow: 0 0 0 1px #000, var(--raised) !important }
+.window .button_ok:active,.window .button_cancel:active { box-shadow: var(--pressed) !important }
+.window .button_ok::before { content: '✔'; color: #008000; font-size: 1.25em; font-weight: bold; line-height: 1 }
+.window .button_cancel::before { content: '✖'; color: #c00000; font-size: 1.1em; line-height: 1 }
+
+/* Landing page: solo al primo accesso, riapribile da "Cos'è Tabboz Simulator?". */
+#landing { max-width: 1000px; margin: min(4vh,40px) auto }
+#landing[hidden] { display: none }
+#landing .landing-body { padding: clamp(16px,3.5vw,36px); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(16px,3vw,32px); align-items: start }
+#landing h1 { margin: 0 0 6px; font-size: clamp(36px,6vw,64px); line-height: .95 }
+#landing .tagline { font-size: 1.05rem; line-height: 1.5; margin: 0 0 16px }
+#landing h2 { font-size: 1.05rem; margin: 18px 0 6px }
+#landing p,#landing li { line-height: 1.55; font-size: .95rem }
+#landing ul { padding-left: 1.2em; margin: 0 }
+#landing figure { margin: 0; padding: 4px; background: #fff; box-shadow: var(--sunken) }
+#landing figure img { display: block; width: 100%; height: auto }
+#landing figcaption { font-size: .78rem; padding: 6px 4px 2px; color: #404040 }
+#landing .features { grid-column: 1/-1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 0; padding: 0; list-style: none }
+#landing .features li { padding: 10px 12px; box-shadow: inset -1px -1px #fff, inset 1px 1px #808080; display: flex; gap: 10px; align-items: center; font-size: .88rem }
+#landing .features img { width: 32px; height: 32px; image-rendering: pixelated; flex: none }
+#landing .cta { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+#landing .cta .primary { padding: 12px 24px; font-size: 1.05rem }
+#landing .credits { grid-column: 1/-1; font-size: .78rem; color: #404040; margin: 0 }
+@media (max-width: 700px) {
+  #start { grid-template-columns: minmax(0,1fr) }
+  #landing .landing-body { grid-template-columns: minmax(0,1fr) }
+  #landing .features { grid-template-columns: minmax(0,1fr) }
+  .profile dl { grid-template-columns: 1fr auto }
+}
+
 /* Modalità tester (nascosta: #tester o 5 tocchi sulla barra in alto). */
-#tester-toggle { position: fixed; right: max(12px,env(safe-area-inset-right)); bottom: max(12px,env(safe-area-inset-bottom)); z-index: 9999; padding: 8px 12px; min-height: 40px; border: 2px dashed var(--amber); background: #10193bdd; color: var(--amber); font: inherit; font-size: .8rem; text-transform: uppercase }
-#tester { width: min(460px,94vw); max-height: 90svh; overflow: auto; color: var(--ink); background: var(--panel); border: 2px solid var(--amber); padding: 18px; box-shadow: 6px 6px 0 #070e24 }
-#tester::backdrop { background: #070d26c0 }
-#tester h2 { margin: 0 0 6px; color: var(--amber); text-transform: uppercase }
-#tester p { margin: 0 0 12px; font-size: .82rem; color: #b6c8ec; line-height: 1.45 }
-#tester button { border: 1px solid #839acc; background: #273968; color: white; font: inherit; padding: 9px 12px; min-height: 40px }
-#tester button.primary { background: var(--phosphor); color: #172349; font-weight: bold }
+#tester-toggle { position: fixed; right: max(12px,env(safe-area-inset-right)); bottom: max(12px,env(safe-area-inset-bottom)); z-index: 9999; min-height: 36px; padding: 6px 12px; font-size: .8rem; font-weight: bold; color: var(--navy) }
+#tester { width: min(460px,94vw); max-height: 90svh; overflow: auto; padding: 0 }
+#tester form { padding: 14px }
+#tester::backdrop { background: #00000055 }
+#tester h2 { margin: -14px -14px 12px; padding: 6px 10px; font-size: .95rem; color: #fff; background: linear-gradient(90deg,var(--navy),var(--sky)) }
+#tester p { margin: 0 0 12px; font-size: .85rem; line-height: 1.45 }
 #tester .levels,#tester .quick,#tester .row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px }
-#tester .fields { display: grid; gap: 8px; margin-bottom: 12px }
-#tester label { font: inherit; font-size: .88rem; display: grid; grid-template-columns: 1fr 9.5em; align-items: center; gap: 8px; font-size: .88rem }
-#tester input { font: inherit; padding: 7px; background: #10193b; color: var(--ink); border: 1px solid var(--line) }
-#tester output { display: block; color: var(--amber); font-size: .85rem; margin-bottom: 8px }
+#tester .fields { display: grid; gap: 6px; margin-bottom: 12px }
+#tester label { font: inherit; font-size: .88rem; display: grid; grid-template-columns: 1fr 9.5em; align-items: center; gap: 8px }
+#tester output { display: block; color: #800000; font-size: .85rem; margin-bottom: 8px }
 #tester .off { margin-left: auto }

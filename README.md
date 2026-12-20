@@ -1,61 +1,109 @@
-## Interfaccia mobile
-
-Variante web di Tabboz Simulator basata sul port di Andrea Bonomi (commit `142fa7d`).
-Il frontend usa HTML, CSS e JavaScript e carica il motore WebAssembly incluso nel repository.
-Le modifiche di presentazione sono in `index.html`, `mobile.css`, `mobile.js` e nell’adattatore Novantotto.
-
-Dalla directory del repository, avviare `python3 -m http.server 8765 --bind 127.0.0.1` e aprire
-[la pagina locale](http://127.0.0.1:8765/). I percorsi delle risorse sono relativi per consentire anche
-la pubblicazione sotto il percorso di un progetto GitHub Pages.
-
 <div align="center">
-  <a href="https://andreax79.github.io/tabboz/" target="_blank"><img alt="Tabboz Simulator" src="https://github.com/andreax79/tabboz/assets/1288154/64269165-8958-4f3a-945a-82c3ffffd4de"/></a>
+
+<img src="resources/icons/SCOOTER.gif" width="64" alt="">
+
+# Tabboz Simulator 1.9
+
+**Il simulatore di vita da tamarro di fine anni '90, di nuovo giocabile su telefono e computer.**
+
+[![Versione](https://img.shields.io/badge/versione-1.9-000080?style=flat-square)](https://github.com/tongatron/tabboz)
+[![Licenza GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0-008080?style=flat-square)](LICENSE)
+[![PWA](https://img.shields.io/badge/PWA-offline%20e%20installabile-c0c0c0?style=flat-square)](#installarlo-come-app)
+[![WebAssembly](https://img.shields.io/badge/motore-WebAssembly-654ff0?style=flat-square)](https://github.com/andreax79/novantotto)
+
+### [▶ Gioca ora](https://tabbozsimulator2.tongatron.org/)
+
+<img src="app/originale.jpg" width="560" alt="Finestre del Tabboz Simulator originale per Windows: personaggio, statistiche, lavoro, scooter e famiglia.">
+
+<sub>Il Tabboz Simulator originale su Windows 98.</sub>
+
 </div>
-<br/>
 
-Simply tap the icon to launch the Tabboz Simulator directly in your browser.
+---
 
-## 🖥️ Web development
+## Cos'è
 
-<div align="center">
-  <a href="https://andreax79.github.io/tabboz/" target="_blank"><img alt="Tabboz Simulator Screenshot" src="https://github.com/andreax79/tabboz/assets/1288154/0999ef77-3e7a-45a0-9a0b-1206a6f5bddd"/></a>
-</div>
-<br/>
+Tabboz Simulator è un gioco per Windows uscito tra il 1997 e il 2000, firmato **Obscured Truckware**
+(Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri). Sei un ragazzo di provincia con 10.000 lire
+in tasca: devi sopravvivere a scuola, famiglia e compagnia, comprarti lo scooter giusto e farti vedere in discoteca.
 
-### 📖 Prerequisites
+Andrea Bonomi lo ha portato nel browser compilando il codice C originale in WebAssembly con
+[Novantotto](https://github.com/andreax79/novantotto). Questa versione 1.9 parte da quel port e lo rende
+comodo da giocare anche sul telefono, senza toccare il motore di gioco.
 
-In order to compile the project we need the following software installed on our development machine:
-- Python >= 3.8
-- [Emscripten](https://emscripten.org/)
+## Come si gioca
 
-### 📦 Builds
+| | |
+|---|---|
+| 💰 **Soldi** | Parti con 10.000 lire e una paghetta settimanale. Chiedine altri a papà, o trovati un lavoro. |
+| 😎 **Reputazione e figosità** | Vestiti firmati, scooter truccato, serate in disco. Tutto conta. |
+| 📚 **Scuola** | Studia, minaccia o corrompi i prof per tenere su il profitto. |
+| 🛵 **Scooter** | Compralo dal concessionario, truccalo, riparalo e non restare senza benzina. |
+| ❤️ **La tipa** | Trovala, tienila e occhio al rapporto. |
 
-Build the project.
+Il gioco salva da solo a ogni cambio di giornata, oppure quando chiudi la partita dal menu.
+
+## Novità della versione 1.9
+
+- **Stile Windows 98**: finestre grigie in rilievo, barre del titolo blu e pulsanti con la spunta verde, come nell'originale.
+- **Pensato anche per il telefono**: schermata del personaggio, attività e finestre si adattano allo schermo.
+- **Si gioca offline**: dopo il primo caricamento il gioco funziona anche senza connessione.
+- **Installabile come app**: icona sulla schermata Home e apertura a schermo intero.
+- **Audio on/off**: un pulsante nella barra in alto spegne i suoni e ricorda la scelta.
+- **Pagina di benvenuto**: al primo accesso spiega il gioco, poi si va dritti alla partita.
+- **Copia del salvataggio**: una copia di riserva della partita, da ripristinare dalla schermata iniziale.
+- **Anteprima dei link**: titolo, descrizione e immagine quando condividi il gioco.
+
+## Installarlo come app
+
+- **Android e Chrome/Edge**: tocca **Installa** nella schermata iniziale.
+- **iPhone e iPad**: in Safari apri **Condividi** e scegli **Aggiungi alla schermata Home**.
+
+## Sviluppo
+
+Serve solo Python per avviare un server locale:
 
 ```shell
-make build
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-We also have a script for updating dialogs used in the project, you only need to run this if you modify the `.rc` files:
+Poi apri <http://127.0.0.1:8765/>. I percorsi sono relativi, quindi il gioco funziona anche sotto una
+sottocartella, ad esempio su GitHub Pages.
+
+Dopo aver modificato i file del gioco, rigenera l'elenco dei file per la cache offline:
 
 ```shell
-make rc
+python3 build-offline.py
 ```
 
-### 🎨 Code linting
-
-To fix the linting errors, use the following command:
+Per ricompilare il motore servono [Emscripten](https://emscripten.org/) e Python 3.8 o superiore:
 
 ```shell
-make format
+make build   # compila zarrosim.wasm
+make rc      # rigenera le finestre dai file .rc
+make format  # formatta il codice C
 ```
 
-### 🚀 Links
+### Dove sono le cose
 
-- [Novantotto, A tool for porting Windows programs to WebAssembly](https://github.com/andreax79/novantotto)
-- [Emscripten, A complete compiler toolchain to WebAssembly](https://emscripten.org/)
-- [98.css, A design system for building faithful recreations of old UIs](https://github.com/jdan/98.css)
+| File | Cosa contiene |
+|---|---|
+| `index.html` | Pagina di benvenuto, schermata iniziale e avvio del motore |
+| `mobile.css` | Stile Windows 98 e layout per telefono |
+| `mobile.js` | Riorganizza le finestre del gioco originale per schermi piccoli |
+| `app/` | Icone, audio on/off, installazione e condivisione |
+| `manifest.webmanifest`, `sw.js` | App installabile e cache offline |
+| `*.c`, `*.h` | Codice sorgente originale del gioco |
 
-## ⚖️ LICENSE
+## Crediti
+
+- **Gioco originale**: Obscured Truckware, 1997–2000 (Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri)
+- **Port WebAssembly**: [Andrea Bonomi](https://github.com/andreax79/tabboz) con [Novantotto](https://github.com/andreax79/novantotto)
+- **Stile Windows 98**: ispirato a [98.css](https://github.com/jdan/98.css) di Jordan Scales
+- **Versione 1.9**: <img src="app/tongatron.svg" width="12" alt=""> [tongatron.org](https://tongatron.org/)
+
+## Licenza
+
+Software libero distribuito con licenza [GPL-3.0](LICENSE), come il progetto originale.
 
 [![GPL 3](https://www.gnu.org/graphics/gplv3-or-later.png)](https://www.gnu.org/licenses/gpl-3.0.en.html)

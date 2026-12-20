@@ -1,4 +1,4 @@
-const CACHE = "tabboz-43e1b4fb75bbfc15";
+const CACHE = "tabboz-a795773daa28d59d";
 const FILES = [
   "index.html",
   "mobile.css",
@@ -7,12 +7,15 @@ const FILES = [
   "zarrosim.js",
   "zarrosim.wasm",
   "LICENSE",
+  "app/audio.js",
   "app/condividi.png",
   "app/icon-180.png",
   "app/icon-192.png",
   "app/icon-512.png",
+  "app/originale.jpg",
   "app/pwa.js",
   "app/tester.js",
+  "app/tongatron.svg",
   "resources/js/novantotto.js",
   "resources/css/98.css",
   "resources/css/novantotto.css",
