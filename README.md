@@ -6,12 +6,12 @@
 
 **La versione di Tabboz Simulator, il simulatore di vita da tamarro di fine anni '90, con l'interfaccia rivista per il web e il telefono.**
 
-[![Versione](https://img.shields.io/badge/versione-1.9-000080?style=flat-square)](https://github.com/tongatron/tabboz)
+[![Versione](https://img.shields.io/badge/versione-1.9-000080?style=flat-square)](https://github.com/tongatron/tamarro-simulator-2027)
 [![Licenza GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0-008080?style=flat-square)](LICENSE)
 [![PWA](https://img.shields.io/badge/PWA-offline%20e%20installabile-c0c0c0?style=flat-square)](#installarlo-come-app)
 [![WebAssembly](https://img.shields.io/badge/motore-WebAssembly-654ff0?style=flat-square)](https://github.com/andreax79/novantotto)
 
-### [▶ Gioca ora](https://tabbozsimulator2.tongatron.org/)
+### [▶ Gioca ora](https://tamarrosimulator2027.tongatron.org/)
 
 <img src="app/originale.jpg" width="560" alt="Finestre del Tabboz Simulator originale per Windows: personaggio, statistiche, lavoro, scooter e famiglia.">
 

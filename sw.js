@@ -1,4 +1,4 @@
-const CACHE = "tabboz-51f2dd926be9f8a3";
+const CACHE = "tabboz-2fcf16aed762ae1f";
 const FILES = [
   "index.html",
   "mobile.css",
