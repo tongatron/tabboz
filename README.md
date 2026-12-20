@@ -55,7 +55,7 @@ Il gioco salva da solo a ogni cambio di giornata, oppure quando chiudi la partit
 - **Pagina di benvenuto**: al primo accesso spiega il gioco, poi si va dritti alla partita.
 - **Copia del salvataggio**: una copia di riserva della partita, da ripristinare dalla schermata iniziale.
 - **Condividi il tuo status**: un'immagine con ritratto, soldi, reputazione e livello da mandare agli amici.
-- **Gioca su un altro dispositivo**: un link (e un QR code sul telefono) con dentro la partita, per continuarla su un altro telefono o computer. I dati stanno dopo il `#` del link e non passano dal server.
+- **Gioca dal telefono**: un link (e un QR code da inquadrare) con dentro la partita, per continuarla sul telefono o su un altro computer. I dati stanno dopo il `#` del link e non passano dal server.
 - **Anteprima dei link**: titolo, descrizione e immagine quando condividi il gioco.
 
 ## Installarlo come app

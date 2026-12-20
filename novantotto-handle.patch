@@ -1,0 +1,39 @@
+diff --git a/handle.c b/handle.c
+index 07c30df..7479931 100644
+--- a/handle.c
++++ b/handle.c
+@@ -109,8 +109,10 @@ void ReleaseHandle(HANDLE p)
+             h->refcount--;
+             if (h->refcount == 0)
+             {
++                HANDLE handle = h->handle;
+                 h->handle = 0;
+                 free(h->lpClassName);
++                h->lpClassName = NULL;
+                 if (h->props != NULL)
+                 {
+                     FreeProperties(h->props);
+@@ -121,10 +123,22 @@ void ReleaseHandle(HANDLE p)
+                     for (int i = 0; i < global_table->count; i++)
+                     {
+                         RESOURCE *child = &global_table->entries[i];
+-                        if ((child->refcount > 0) && (h == child->hwndParent))
++                        // I controlli registrano come genitore il numero della finestra (HWND),
++                        // non il puntatore: confrontando solo il puntatore non venivano mai liberati
++                        // e la tabella da 100 posti si riempiva dopo poche finestre.
++                        if ((child->refcount > 0) && (child->type == HANDLE_CONTROL) &&
++                            ((HANDLE)h == child->hwndParent || handle == child->hwndParent))
+                         {
+                             child->refcount = 0;
++                            child->handle = 0;
+                             child->hwndParent = NULL;
++                            free(child->lpClassName);
++                            child->lpClassName = NULL;
++                            if (child->props != NULL)
++                            {
++                                FreeProperties(child->props);
++                                child->props = NULL;
++                            }
+                         }
+                     }
+                 }

@@ -125,7 +125,7 @@ function gameKeys() {
 function savePanel() {
   const panel = document.createElement('section');
   panel.className = 'saves';
-  panel.innerHTML = '<div><h2>Disco locale</h2><p>Il gioco registra i progressi su questo browser a ogni cambio di giornata.</p></div><button>Copia ultimo salvataggio</button><button class="transfer">Gioca su un altro dispositivo</button><output aria-live="polite"></output>';
+  panel.innerHTML = '<div><h2>Disco locale</h2><p>Il gioco registra i progressi su questo browser a ogni cambio di giornata.</p></div><button>Copia ultimo salvataggio</button><button class="transfer">Gioca dal telefono</button><output aria-live="polite"></output>';
   panel.querySelector('.transfer').onclick = () => window.tabbozTransfer?.open();
   panel.querySelector('button').onclick = () => {
     const output = panel.querySelector('output');
@@ -163,3 +163,14 @@ function setupResume(play) {
     play.after(restore);
   } catch { play.textContent = 'Memoria locale non disponibile'; play.disabled = true; }
 }
+
+// Le finestre del gioco si centrano nello spazio sotto la barra in alto, che sul telefono
+// può andare su due righe: ne misuro l'altezza invece di darla per fissa.
+(() => {
+  const mast = document.querySelector('.mast');
+  if (!mast) return;
+  const set = () => document.documentElement.style.setProperty('--mast-h', mast.offsetHeight + 'px');
+  set();
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(mast);
+  else addEventListener('resize', set);
+})();
