@@ -153,5 +153,5 @@
   }
 
   const api = { encode, toSVG };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.tamarroQR = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.tabbozQR = api;
 })(typeof window !== 'undefined' ? window : globalThis);

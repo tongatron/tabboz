@@ -5,17 +5,21 @@
   <script>
     // Trasloco dal vecchio indirizzo: porta con sé la partita salvata (nel #, che non arriva al server).
     (function () {
-      var OLD = 'tabbozsimulator2.tongatron.org', NEW = 'https://tamarrosimulator2027.tongatron.org';
+      var OLD = 'tamarrosimulator2027.tongatron.org', NEW = 'https://tabbozsimulator2.tongatron.org';
       var ours = function (k) { return k.indexOf('Obscured Truckware') >= 0 || k.indexOf('tabboz.') === 0; };
       try {
         if (location.hostname === OLD) {
           var data = {}, n = 0;
           for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (ours(k)) { data[k] = localStorage.getItem(k); n++; } }
-          location.replace(NEW + location.pathname + location.search + (n ? '#trasloco=' + encodeURIComponent(JSON.stringify(data)) : ''));
+          // Un link "Gioca su un altro dispositivo" (#partita=) passa così com'è: lo importa app/transfer.js.
+          var hash = location.hash.indexOf('#partita=') === 0 ? location.hash : (n ? '#trasloco=' + encodeURIComponent(JSON.stringify(data)) : '');
+          location.replace(NEW + location.pathname + location.search + hash);
         } else if (location.hash.indexOf('#trasloco=') === 0) {
           var saved = JSON.parse(decodeURIComponent(location.hash.slice(10)));
-          var has = Object.keys(localStorage).some(function (k) { return k.indexOf('Obscured Truckware') >= 0; });
-          if (!has) for (var key in saved) if (ours(key)) localStorage.setItem(key, saved[key]);
+          // La partita che arriva è la più recente: sostituisce quella rimasta qui da prima del primo trasloco.
+          var incoming = Object.keys(saved).some(function (k) { return /Obscured Truckware.*\\City$/.test(k); });
+          if (incoming) Object.keys(localStorage).filter(ours).forEach(function (k) { localStorage.removeItem(k); });
+          for (var key in saved) if (ours(key)) localStorage.setItem(key, saved[key]);
           history.replaceState(null, '', location.pathname + location.search);
         }
       } catch (e) {}
@@ -23,37 +27,37 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#008080">
-  <title>Tamarro Simulator 2027 · Il Tabboz Simulator per web e telefono</title>
-  <meta name="description" content="Tamarro Simulator 2027: la versione di Tabboz Simulator con l'interfaccia rivista per web e telefono. Scuola, scooter, discoteca e 10.000 lire in tasca. Gratis, offline e installabile come app.">
+  <title>Tabboz Simulator · La versione per web e telefono</title>
+  <meta name="description" content="Tabboz Simulator nella versione con l'interfaccia rivista per web e telefono. Scuola, scooter, discoteca e 10.000 lire in tasca. Gratis, offline e installabile come app.">
   <meta name="author" content="tongatron.org">
-  <meta name="application-name" content="Tamarro Simulator 2027">
-  <meta name="apple-mobile-web-app-title" content="Tamarro 2027">
+  <meta name="application-name" content="Tabboz Simulator">
+  <meta name="apple-mobile-web-app-title" content="Tabboz">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="canonical" href="https://tamarrosimulator2027.tongatron.org/">
+  <link rel="canonical" href="https://tabbozsimulator2.tongatron.org/">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="app/icon-180.png">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Tamarro Simulator 2027">
+  <meta property="og:site_name" content="Tabboz Simulator">
   <meta property="og:locale" content="it_IT">
-  <meta property="og:title" content="Tamarro Simulator 2027">
+  <meta property="og:title" content="Tabboz Simulator">
   <meta property="og:description" content="Hai 10.000 lire in tasca. Tra scuola, scooter e discoteca, quanto ti durano? Il Tabboz Simulator del '99, rifatto per web e telefono.">
-  <meta property="og:url" content="https://tamarrosimulator2027.tongatron.org/">
-  <meta property="og:image" content="https://tamarrosimulator2027.tongatron.org/app/condividi.png">
+  <meta property="og:url" content="https://tabbozsimulator2.tongatron.org/">
+  <meta property="og:image" content="https://tabbozsimulator2.tongatron.org/app/condividi.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Dialogo Windows 98 di Tamarro Simulator 2027 sopra le finestre del Tabboz Simulator originale.">
+  <meta property="og:image:alt" content="Dialogo Windows 98 di Tabboz Simulator per web e telefono sopra le finestre del gioco originale.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tamarro Simulator 2027">
+  <meta name="twitter:title" content="Tabboz Simulator">
   <meta name="twitter:description" content="Hai 10.000 lire in tasca. Quanto ti durano? Il Tabboz Simulator del '99, rifatto per web e telefono.">
-  <meta name="twitter:image" content="https://tamarrosimulator2027.tongatron.org/app/condividi.png">
-  <meta name="twitter:image:alt" content="Dialogo Windows 98 di Tamarro Simulator 2027 sopra le finestre del Tabboz Simulator originale.">
+  <meta name="twitter:image" content="https://tabbozsimulator2.tongatron.org/app/condividi.png">
+  <meta name="twitter:image:alt" content="Dialogo Windows 98 di Tabboz Simulator per web e telefono sopra le finestre del gioco originale.">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"VideoGame","name":"Tamarro Simulator 2027","alternateName":"Tabboz Simulator","version":"1.9","inLanguage":"it","url":"https://tamarrosimulator2027.tongatron.org/","image":"https://tamarrosimulator2027.tongatron.org/app/condividi.png","description":"La versione di Tabboz Simulator, il simulatore di tamarro di fine anni '90, con l'interfaccia rivista per web e telefono.","isBasedOn":"https://github.com/andreax79/tabboz","genre":"Simulazione","gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"Obscured Truckware"},"contributor":[{"@type":"Person","name":"Andrea Bonomi"},{"@type":"Organization","name":"tongatron.org","url":"https://tongatron.org/"}],"codeRepository":"https://github.com/tongatron/tamarro-simulator-2027","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+  {"@context":"https://schema.org","@type":"VideoGame","name":"Tabboz Simulator","alternateName":"Tabboz Simulator per web e telefono","version":"1.9","inLanguage":"it","url":"https://tabbozsimulator2.tongatron.org/","image":"https://tabbozsimulator2.tongatron.org/app/condividi.png","description":"La versione di Tabboz Simulator, il simulatore di tamarro di fine anni '90, con l'interfaccia rivista per web e telefono.","isBasedOn":"https://github.com/andreax79/tabboz","genre":"Simulazione","gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"Obscured Truckware"},"contributor":[{"@type":"Person","name":"Andrea Bonomi"},{"@type":"Organization","name":"tongatron.org","url":"https://tongatron.org/"}],"codeRepository":"https://github.com/tongatron/tabboz-simulator","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
   </script>
-  <script defer src="https://analytics.tongatron.org/script.js" data-website-id="1de3c20b-89fb-43e1-95f2-111838b51fc0" data-domains="tamarrosimulator2027.tongatron.org"></script>
+  <script defer src="https://analytics.tongatron.org/script.js" data-website-id="1de3c20b-89fb-43e1-95f2-111838b51fc0" data-domains="tabbozsimulator2.tongatron.org"></script>
   <script src="app/audio.js"></script>
   <script defer src="app/pwa.js"></script>
   <script defer src="app/tester.js"></script>
@@ -68,17 +72,17 @@
   <script defer src="mobile.js"></script>
 </head>
 <body>
-  <header class="mast"><img src="resources/icons/SCOOTER.gif" alt="">Tamarro Simulator 2027<span class="version">v1.9</span><nav class="mast-tools"><button id="audio" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 6h3l4-3v10l-4-3H2z"/><path class="waves" fill="none" stroke="currentColor" stroke-width="1.4" d="M11 5.5a3.5 3.5 0 010 5M12.8 3.6a6 6 0 010 8.8"/><path class="cross" fill="none" stroke="currentColor" stroke-width="1.6" d="M11 6l4 4M15 6l-4 4"/></svg><span>Audio on</span></button><a href="https://github.com/tongatron/tamarro-simulator-2027" title="Sorgenti su GitHub" aria-label="Sorgenti su GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a href="https://tongatron.org/" title="tongatron.org" aria-label="tongatron.org"><img src="app/tongatron.svg" alt=""></a></nav></header>
+  <header class="mast"><img src="resources/icons/SCOOTER.gif" alt="">Tabboz Simulator<span class="version">v1.9</span><nav class="mast-tools"><button id="audio" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 6h3l4-3v10l-4-3H2z"/><path class="waves" fill="none" stroke="currentColor" stroke-width="1.4" d="M11 5.5a3.5 3.5 0 010 5M12.8 3.6a6 6 0 010 8.8"/><path class="cross" fill="none" stroke="currentColor" stroke-width="1.6" d="M11 6l4 4M15 6l-4 4"/></svg><span>Audio on</span></button><a href="https://github.com/tongatron/tabboz-simulator" title="Sorgenti su GitHub" aria-label="Sorgenti su GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a href="https://tongatron.org/" title="tongatron.org" aria-label="tongatron.org"><img src="app/tongatron.svg" alt=""></a></nav></header>
   <main id="screen">
     <article id="landing" aria-labelledby="landing-title" hidden>
-      <div class="win-title"><img src="resources/icons/ZARROSIM.gif" alt="">Benvenuto in Tamarro Simulator 2027</div>
+      <div class="win-title"><img src="resources/icons/ZARROSIM.gif" alt="">Benvenuto in Tabboz Simulator</div>
       <div class="landing-body">
         <div>
-          <h1 id="landing-title">Tamarro<br><em>Simulator 2027</em></h1>
+          <h1 id="landing-title">Tabboz<br><em>Simulator</em></h1>
           <p class="tagline">La versione di Tabboz Simulator, il simulatore di vita da tamarro di fine anni '90, con l'interfaccia rivista per giocare comodi nel browser, da computer e da telefono.</p>
           <h2>Di cosa si tratta</h2>
           <p>Tabboz Simulator è un gioco per Windows uscito tra il 1997 e il 2000, firmato Obscured Truckware (Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri). Andrea Bonomi lo ha poi portato sul web in WebAssembly con Novantotto.</p>
-          <p>Tamarro Simulator 2027 rifà l'interfaccia per il web e il telefono e aggiunge il gioco offline e l'installazione come app. Il motore è lo stesso del gioco originale.</p>
+          <p>Questa versione rifà l'interfaccia per il web e il telefono e aggiunge il gioco offline e l'installazione come app. Il motore è lo stesso del gioco originale.</p>
           <h2>Come si gioca</h2>
           <ul>
             <li>Parti con 10.000 lire in tasca e una paghetta settimanale.</li>
@@ -97,19 +101,19 @@
           <li><img src="resources/icons/ZPAGELLA.gif" alt="">I progressi restano salvati su questo dispositivo.</li>
         </ul>
         <div class="cta"><button class="primary" id="landing-play">Avvia il gioco →</button></div>
-        <p class="credits">Software libero GPL-3.0 · <a href="https://github.com/tongatron/tamarro-simulator-2027">Sorgenti su GitHub</a> · <a href="https://github.com/andreax79/tabboz">Progetto originale</a> · <a href="https://tongatron.org/" class="tongatron"><img src="app/tongatron.svg" alt="">tongatron.org</a></p>
+        <p class="credits">Software libero GPL-3.0 · <a href="https://github.com/tongatron/tabboz-simulator">Sorgenti su GitHub</a> · <a href="https://github.com/andreax79/tabboz">Progetto originale</a> · <a href="https://tongatron.org/" class="tongatron"><img src="app/tongatron.svg" alt="">tongatron.org</a></p>
       </div>
     </article>
     <article id="start">
-      <div class="win-title"><img src="resources/icons/SCOOTER.gif" alt="">Tamarro Simulator 2027</div>
+      <div class="win-title"><img src="resources/icons/SCOOTER.gif" alt="">Tabboz Simulator</div>
       <div class="cover"><img src="resources/icons/SCOOTER.gif" alt="Motorino in pixel art"></div>
-      <section><h1>Tamarro<br><em>Simulator 2027</em></h1>
+      <section><h1>Tabboz<br><em>Simulator</em></h1>
         <p>Scuola, compagnia, discoteca. Quanti soldi ti restano per il motorino?</p>
         <button id="play" disabled>Caricamento…</button>
         <div class="app-actions"><button id="install" hidden>Installa</button><button id="share">Condividi il gioco</button></div>
         <p id="app-status" role="status"></p>
-        <button class="link-button" id="about">Cos'è Tamarro Simulator 2027?</button>
-        <p class="credits">Obscured Truckware · <a href="https://github.com/andreax79/tabboz">Progetto originale</a> · <a href="LICENSE">GPL-3.0</a> · <a href="https://github.com/tongatron/tamarro-simulator-2027">Sorgenti</a> · <a href="https://tongatron.org/" class="tongatron"><img src="app/tongatron.svg" alt="">tongatron.org</a></p>
+        <button class="link-button" id="about">Cos'è questa versione?</button>
+        <p class="credits">Obscured Truckware · <a href="https://github.com/andreax79/tabboz">Progetto originale</a> · <a href="LICENSE">GPL-3.0</a> · <a href="https://github.com/tongatron/tabboz-simulator">Sorgenti</a> · <a href="https://tongatron.org/" class="tongatron"><img src="app/tongatron.svg" alt="">tongatron.org</a></p>
       </section>
     </article>
     <noscript>Attiva JavaScript per giocare.</noscript>

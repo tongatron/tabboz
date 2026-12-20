@@ -21,11 +21,11 @@
     if (isIOS) return [
       `Tocca il pulsante <b>Condividi</b> ${share} nella barra di Safari (in basso, o in alto su iPad).`,
       'Scorri e scegli <b>Aggiungi alla schermata Home</b>.',
-      'Tocca <b>Aggiungi</b>: trovi Tamarro 2027 tra le tue app.'];
+      'Tocca <b>Aggiungi</b>: trovi Tabboz tra le tue app.'];
     if (isAndroid) return [
       `Apri il menu del browser ${dots} in alto a destra.`,
       'Scegli <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.',
-      'Conferma con <b>Installa</b>: trovi Tamarro 2027 tra le tue app.'];
+      'Conferma con <b>Installa</b>: trovi Tabboz tra le tue app.'];
     return [
       'Su computer: in Chrome o Edge clicca l\'icona di installazione nella barra degli indirizzi.',
       'In Safari su Mac: menu <b>File</b> → <b>Aggiungi al Dock</b>.',
@@ -35,7 +35,7 @@
   const guide = document.createElement('dialog');
   guide.id = 'install-guide';
   guide.innerHTML = `<form method="dialog">
-    <h2>Installa Tamarro Simulator 2027</h2>
+    <h2>Installa Tabboz Simulator</h2>
     <p>Diventa un'app: icona sulla schermata Home, schermo intero e gioco anche offline. Gratis, niente store.</p>
     <ol></ol>
     <div class="row"><button type="button" class="primary now" hidden>Installa ora</button><button type="button" class="copy" hidden>Copia il link</button><button value="close">Chiudi</button></div>
