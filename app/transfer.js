@@ -74,8 +74,8 @@
   let sendDialog;
   async function openSend() {
     if (!sendDialog) {
-      sendDialog = winDialog('transfer-send', 'Gioca su un altro dispositivo',
-        `<p>Apri questo link sull'altro telefono o computer: la partita riparte da lì. Contiene l'ultimo salvataggio (a fine giornata o con Menu → Chiudi).</p>
+      sendDialog = winDialog('transfer-send', 'Gioca dal telefono',
+        `<p>Apri questo link sul telefono (o su un altro computer): la partita riparte da lì. Contiene l'ultimo salvataggio (a fine giornata o con Menu → Chiudi).</p>
          <input type="text" readonly aria-label="Link della partita">
          <div class="row"><button type="button" class="primary send">Invia il link</button><button type="button" class="copy">Copia link</button><button type="button" class="qr-toggle">Mostra QR code</button><button value="close">Chiudi</button></div>
          <div class="qr" hidden><p>Inquadralo con la fotocamera dell'altro telefono.</p><div class="qr-code"></div></div>
@@ -120,16 +120,15 @@
 
   window.tabbozTransfer = { open: openSend, makeLink, readLink };
 
-  // Pulsante anche nella schermata iniziale, se c'è una partita salvata; poi eventuale import.
+  // Pulsante in evidenza nella schermata iniziale, se c'è una partita salvata; poi eventuale import.
   document.addEventListener('DOMContentLoaded', () => {
-    const about = document.getElementById('about');
-    if (about && hasSave()) {
+    const actions = document.querySelector('#start .app-actions');
+    if (actions && hasSave()) {
       const b = document.createElement('button');
-      b.className = 'link-button';
       b.id = 'transfer-start';
-      b.textContent = 'Gioca su un altro dispositivo';
+      b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1" width="8" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 12.5h2" stroke="currentColor" stroke-width="1.5"/></svg>Gioca dal telefono';
       b.onclick = openSend;
-      about.after(document.createTextNode(' · '), b);
+      actions.prepend(b);
     }
     importFromHash();
   });

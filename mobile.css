@@ -162,6 +162,12 @@ button:disabled { color: #808080; text-shadow: 1px 1px #fff; opacity: 1 }
 .garage dl { border-radius:0; background: var(--field); box-shadow: var(--sunken) }
 .app-actions { display: flex; flex-wrap: wrap; gap: 6px }
 #start #app-status { font-size: .82rem; color: var(--navy) }
+#start #transfer-start { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(90deg,var(--navy),var(--sky)); color: #fff; font-weight: bold; box-shadow: 0 0 0 1px #000, var(--raised) }
+#start #transfer-start svg { width: 18px; height: 18px; flex: none }
+#start #transfer-start:hover:not(:disabled) { outline-color: #fff }
+.saves .transfer { background: linear-gradient(90deg,var(--navy),var(--sky)); color: #fff }
+/* Finestre del gioco: mai sotto la barra in alto, centrate nello spazio che resta. */
+.window.sheet,.window.messagebox { top: calc(var(--mast-h,0px) + (100dvh - var(--mast-h,0px)) / 2) !important; max-height: calc(100dvh - var(--mast-h,0px) - 16px) }
 .link-button { background: none !important; box-shadow: none !important; padding: 0 !important; min-height: 0 !important; color: var(--navy); text-decoration: underline; cursor: pointer; font-size: .85rem }
 
 .mast .version { margin-left: 0 }
