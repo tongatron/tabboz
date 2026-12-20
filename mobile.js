@@ -125,7 +125,8 @@ function gameKeys() {
 function savePanel() {
   const panel = document.createElement('section');
   panel.className = 'saves';
-  panel.innerHTML = '<div><h2>Disco locale</h2><p>Il gioco registra i progressi su questo browser a ogni cambio di giornata.</p></div><button>Copia ultimo salvataggio</button><output aria-live="polite"></output>';
+  panel.innerHTML = '<div><h2>Disco locale</h2><p>Il gioco registra i progressi su questo browser a ogni cambio di giornata.</p></div><button>Copia ultimo salvataggio</button><button class="transfer">Gioca su un altro dispositivo</button><output aria-live="polite"></output>';
+  panel.querySelector('.transfer').onclick = () => window.tamarroTransfer?.open();
   panel.querySelector('button').onclick = () => {
     const output = panel.querySelector('output');
     try {

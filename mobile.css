@@ -320,3 +320,18 @@ body { display: flex; flex-direction: column; min-height: 100svh }
 #status-share .primary { font-weight: bold; box-shadow: 0 0 0 1px #000, var(--raised) }
 #status-share output { display: block; margin-top: 8px; color: var(--navy); font-size: .85rem }
 @media (max-width: 700px) { .profile header .share-status { font-size: .78rem; padding: 4px 8px; min-height: 34px } }
+
+/* Gioca su un altro dispositivo. */
+.transfer-dialog { width: min(480px,94vw); max-height: 94svh; overflow: auto; padding: 0; border: 0; background: var(--paper); box-shadow: var(--raised), 4px 4px 0 #0000004d }
+.transfer-dialog::backdrop { background: #00000066 }
+.transfer-dialog form { padding: 12px }
+.transfer-dialog h2 { margin: -12px -12px 10px; padding: 6px 10px; font-size: .95rem; color: #fff; background: linear-gradient(90deg,var(--navy),var(--sky)) }
+.transfer-dialog p { margin: 0 0 10px; font-size: .9rem; line-height: 1.45 }
+.transfer-dialog input { width: 100%; padding: 6px; margin-bottom: 10px; font: inherit; font-size: .8rem; background: var(--field); border: 0; box-shadow: var(--sunken) }
+.transfer-dialog .row { display: flex; flex-wrap: wrap; gap: 6px }
+.transfer-dialog .primary { font-weight: bold; box-shadow: 0 0 0 1px #000, var(--raised) }
+.transfer-dialog .qr { margin-top: 12px; text-align: center }
+.transfer-dialog .qr-code { display: inline-block; padding: 6px; background: #fff; box-shadow: var(--sunken) }
+.transfer-dialog .qr-code svg { display: block; width: min(300px,70vw); height: auto }
+.transfer-dialog output { display: block; margin-top: 8px; color: var(--navy); font-size: .85rem }
+.saves .transfer { font-weight: bold }
