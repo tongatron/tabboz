@@ -333,7 +333,7 @@
         const canvas = document.querySelector(`#win${hWnd} .${canvasClass}`);
         if (canvas) {
             // Load image
-            const url = `resources/bitmaps/${imageId}.png`;
+            const url = window.tabbozSim ? window.tabbozSim.immagine(`resources/bitmaps/${imageId}.png`) : `resources/bitmaps/${imageId}.png`;
             const image = new Image();
             await new Promise(r => image.onload = r, image.src = url);
             // Draw image
@@ -372,14 +372,14 @@
                 // Set radio label
                 const label = control.parentNode.querySelector("label");
                 if (label != null) {
-                    label.innerText = UTF8ToString(lpString);
+                    label.innerText = window.tabbozSim ? window.tabbozSim.testo(UTF8ToString(lpString)) : UTF8ToString(lpString);
                 }
             } else {
                 // Set text
                 control.value = UTF8ToString(lpString);
             }
         } else {
-            const value = UTF8ToString(lpString);
+            const value = window.tabbozSim ? window.tabbozSim.testo(UTF8ToString(lpString)) : UTF8ToString(lpString);
             control.innerText = value;
             control.toggleAttribute("data-blank", !value.trim());
         }
@@ -521,7 +521,10 @@
             });
         }
         // Set message
-        c.querySelector('.content').innerText = UTF8ToString(lpText);
+        const sim = window.tabbozSim;
+        c.querySelector('.content').innerText = sim ? sim.testo(UTF8ToString(lpText)) : UTF8ToString(lpText);
+        const caption = c.querySelector('.title-bar-text');
+        if (sim && caption) caption.innerText = sim.testo(caption.innerText);
         // Set focus
         if (uType & 0x00000001) { // MB_OKCANCEL
             c.querySelector('.control1').focus({
@@ -560,7 +563,8 @@
     async function dialogBox(hWnd, dialog, parentWindowId, hInstance) {
         // Load html
         const response = await fetch("resources/dialogs/includes/" + dialog + ".inc.html");
-        const html = await response.text();
+        let html = await response.text();
+        if (window.tabbozSim) html = window.tabbozSim.finestra(html, dialog);
         const win = createWindow(html, hWnd, CW_USEDEFAULT, CW_USEDEFAULT, CW_SKIPRESIZE, CW_SKIPRESIZE, null, 0, 0, parentWindowId);
         // Activate the window
         setActiveWindow(hWnd);
@@ -633,6 +637,9 @@
     async function loadStringResources() {
         const response = await fetch("resources/strings/strings.json");
         window.strings = await response.json();
+        // Pacchetto del simulatore scelto: sostituisce le frasi che ridefinisce.
+        const pack = window.tabbozSim ? await window.tabbozSim.pronto : null;
+        if (pack && pack.stringhe) Object.assign(window.strings, pack.stringhe);
     };
 
     // Preload

@@ -1,6 +1,7 @@
 // "Condividi il tuo status": crea un'immagine 1080×1080 con il personaggio e le statistiche. GPL-3.0.
 (() => {
   const SITE = 'tabbozsimulator2.tongatron.org';
+  const TITOLO = window.tabbozSim ? window.tabbozSim.titolo : 'Tabboz Simulator';
   const FONT = 'Tahoma, Verdana, "Segoe UI", Arial, sans-serif';
   const text = el => (el?.textContent || '').replace(/\s+/g, ' ').trim();
 
@@ -51,8 +52,8 @@
     grad.addColorStop(0, '#000080'); grad.addColorStop(1, '#1084d0');
     g.fillStyle = grad; g.fillRect(X + 6, Y + 6, WW - 12, 60);
     g.fillStyle = '#fff'; g.textBaseline = 'middle';
-    fit(g, 'Tabboz Simulator · Il mio status', WW - 120, 30, 'bold');
-    g.fillText('Tabboz Simulator · Il mio status', X + 24, Y + 37);
+    fit(g, TITOLO + ' · Il mio status', WW - 120, 30, 'bold');
+    g.fillText(TITOLO + ' · Il mio status', X + 24, Y + 37);
     g.fillStyle = '#c0c0c0'; g.fillRect(X + WW - 58, Y + 16, 40, 38); bevel(g, X + WW - 58, Y + 16, 40, 38);
     g.fillStyle = '#000'; g.font = `bold 30px ${FONT}`; g.textAlign = 'center'; g.fillText('×', X + WW - 38, Y + 36); g.textAlign = 'left';
 
@@ -88,7 +89,7 @@
     return cv;
   }
 
-  const messaggio = st => `Su Tabboz Simulator sono "${st.livello}": ${st.soldi}, reputazione ${st.reputazione}, figosità ${st.figosita}. Fai meglio di me? https://${SITE}/`;
+  const messaggio = st => `Su ${TITOLO} sono "${st.livello}": ${st.soldi}, reputazione ${st.reputazione}, figosità ${st.figosita}. Fai meglio di me? https://${SITE}/${window.tabbozSim && window.tabbozSim.id !== 'tabboz' ? '?sim=' + window.tabbozSim.id : ''}`;
   const nomeFile = st => 'tabboz-status-' + (st.nome.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'personaggio') + '.png';
 
   let dialog;
@@ -124,7 +125,7 @@
     shareBtn.hidden = !canFiles && !navigator.share;
     shareBtn.onclick = async () => {
       try {
-        if (canFiles) await navigator.share({ files: [file], text: messaggio(st), title: 'Il mio status su Tabboz Simulator' });
+        if (canFiles) await navigator.share({ files: [file], text: messaggio(st), title: 'Il mio status su ' + TITOLO });
         else await navigator.share({ text: messaggio(st), url: `https://${SITE}/` });
       } catch (e) { if (e.name !== 'AbortError') out.textContent = 'Condivisione non riuscita: scarica l\'immagine e mandala a mano.'; }
     };

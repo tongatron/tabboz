@@ -4851,50 +4851,72 @@ function checkIncomingModuleAPI() {
 }
 
 var ASM_CONSTS = {
-  92176: () => {
+  92544: ($0, $1) => {
+    var s = window.tabbozSim;
+    if (s && s.registro) stringToUTF8(s.registro, $0, $1);
+  },
+  92629: () => {
+    var d = window.tabbozSim && window.tabbozSim.dati;
+    return d && d.valuta === "euro" ? 1 : 0;
+  },
+  92725: ($0, $1, $2, $3) => {
+    var d = window.tabbozSim && window.tabbozSim.dati;
+    var r = d && d.tabelle && d.tabelle[UTF8ToString($0)];
+    var x = r ? r[$1] : undefined;
+    var v = $2 ? (x && typeof x === "object" ? x[UTF8ToString($2)] : undefined) : x;
+    return typeof v === "number" ? v : $3;
+  },
+  92986: ($0, $1, $2, $3, $4) => {
+    var d = window.tabbozSim && window.tabbozSim.dati;
+    var r = d && d.tabelle && d.tabelle[UTF8ToString($0)];
+    var x = r ? r[$1] : undefined;
+    var v = x && typeof x === "object" ? x[UTF8ToString($2)] : undefined;
+    if (typeof v === "string") stringToUTF8(v, $3, $4);
+  },
+  93249: () => {
     document.querySelector(".menu106").classList.add("disabled");
   },
-  92237: () => {
+  93310: () => {
     document.querySelector(".menu107").classList.add("disabled");
   },
-  92298: ($0, $1, $2, $3) => Asyncify.handleAsync(function() {
+  93371: ($0, $1, $2, $3) => Asyncify.handleAsync(function() {
     return dialogBox($0, $1, $2, $3);
   }),
-  92372: ($0, $1) => getCheck($0, $1),
-  92395: ($0, $1, $2) => setCheck($0, $1, $2),
-  92421: ($0, $1, $2) => comboBoxAddString($0, $1, $2),
-  92456: ($0, $1, $2) => comboBoxSelect($0, $1, $2),
-  92488: ($0, $1, $2, $3) => getDlgItemText($0, $1, $2, $3),
-  92523: ($0, $1, $2) => setDlgItemText($0, $1, $2),
-  92555: ($0, $1, $2) => loadString($0, $1, $2),
-  92583: $0 => getSystemMetrics($0),
-  92611: () => shutdown(),
-  92629: $0 => {
+  93445: ($0, $1) => getCheck($0, $1),
+  93468: ($0, $1, $2) => setCheck($0, $1, $2),
+  93494: ($0, $1, $2) => comboBoxAddString($0, $1, $2),
+  93529: ($0, $1, $2) => comboBoxSelect($0, $1, $2),
+  93561: ($0, $1, $2, $3) => getDlgItemText($0, $1, $2, $3),
+  93596: ($0, $1, $2) => setDlgItemText($0, $1, $2),
+  93628: ($0, $1, $2) => loadString($0, $1, $2),
+  93656: $0 => getSystemMetrics($0),
+  93684: () => shutdown(),
+  93702: $0 => {
     new Audio("resources/wavs/" + UTF8ToString($0)).play();
   },
-  92684: $0 => showApp($0),
-  92703: () => Asyncify.handleAsync(function() {
+  93757: $0 => showApp($0),
+  93776: () => Asyncify.handleAsync(function() {
     return loadStringResources();
   }),
-  92776: () => Asyncify.handleAsync(function() {
+  93849: () => Asyncify.handleAsync(function() {
     return preload();
   }),
-  92837: () => eventListenerSetup(),
-  92865: $0 => setActiveWindow($0),
-  92892: () => Asyncify.handleAsync(function() {
+  93910: () => eventListenerSetup(),
+  93938: $0 => setActiveWindow($0),
+  93965: () => Asyncify.handleAsync(function() {
     return waitEvent();
   }),
-  92955: $0 => showApp($0),
-  92974: ($0, $1, $2, $3, $4) => Asyncify.handleAsync(function() {
+  94028: $0 => showApp($0),
+  94047: ($0, $1, $2, $3, $4) => Asyncify.handleAsync(function() {
     return messageBox($0, $1, $2, $3, $4);
   }),
-  93052: $0 => {
+  94125: $0 => {
     let item = localStorage.getItem(UTF8ToString($0));
     if (item == null) {
       localStorage.setItem(UTF8ToString($0), "{}");
     }
   },
-  93175: $0 => {
+  94248: $0 => {
     let item = localStorage.getItem(UTF8ToString($0));
     if (item == null) {
       return 2;
@@ -4902,14 +4924,14 @@ var ASM_CONSTS = {
       return 0;
     }
   },
-  93281: ($0, $1) => {
+  94354: ($0, $1) => {
     let item = localStorage.getItem(UTF8ToString($0));
     let dict = JSON.parse(item || "{}");
     dict[""] = UTF8ToString($1);
     item = JSON.stringify(dict);
     localStorage.setItem(UTF8ToString($0), item);
   },
-  93477: ($0, $1, $2, $3) => {
+  94550: ($0, $1, $2, $3) => {
     let item = localStorage.getItem(UTF8ToString($0));
     let dict = JSON.parse(item || "{}");
     const key = UTF8ToString($1).toLowerCase();
@@ -4932,10 +4954,10 @@ var ASM_CONSTS = {
     item = JSON.stringify(dict);
     localStorage.setItem(UTF8ToString($0), item);
   },
-  93921: $0 => {
+  94994: $0 => {
     localStorage.removeItem(UTF8ToString($0));
   },
-  93963: ($0, $1) => {
+  95036: ($0, $1) => {
     let item = localStorage.getItem(UTF8ToString($0));
     if (item == null) {
       return 2;
@@ -4950,7 +4972,7 @@ var ASM_CONSTS = {
     localStorage.setItem(UTF8ToString($0), item);
     return 0;
   },
-  94292: ($0, $1, $2) => {
+  95365: ($0, $1, $2) => {
     let item = localStorage.getItem(UTF8ToString($0));
     if (item == null) {
       return 2;
@@ -4965,7 +4987,7 @@ var ASM_CONSTS = {
     }
     return 0;
   },
-  94519: ($0, $1, $2, $3, $4) => {
+  95592: ($0, $1, $2, $3, $4) => {
     let item = localStorage.getItem(UTF8ToString($0));
     if (item == null) {
       return 2;
@@ -4996,23 +5018,23 @@ var ASM_CONSTS = {
     }
     return 0;
   },
-  94994: ($0, $1, $2, $3, $4) => Asyncify.handleAsync(function() {
+  96067: ($0, $1, $2, $3, $4) => Asyncify.handleAsync(function() {
     return drawImage($0, $1, $2, $3, $4);
   }),
-  95071: ($0, $1) => setIcon($0, $1),
-  95093: () => stopWaiting(),
-  95114: ($0, $1, $2, $3, $4, $5, $6, $7, $8, $9) => createWindow($0, $1, $2, $3, $4, $5, $6, $7, $8, $9),
-  95165: ($0, $1) => Asyncify.handleAsync(function() {
+  96144: ($0, $1) => setIcon($0, $1),
+  96166: () => stopWaiting(),
+  96187: ($0, $1, $2, $3, $4, $5, $6, $7, $8, $9) => createWindow($0, $1, $2, $3, $4, $5, $6, $7, $8, $9),
+  96238: ($0, $1) => Asyncify.handleAsync(function() {
     return addMenuToWindow($0, $1);
   }),
-  95239: ($0, $1) => showWindow($0, $1),
-  95264: ($0, $1) => showWindow($0, $1),
-  95289: ($0, $1, $2, $3, $4) => moveWindow($0, $1, $2, $3, $4),
-  95323: ($0, $1) => getWindowRectDimension($0, $1),
-  95360: ($0, $1) => getWindowRectDimension($0, $1),
-  95397: ($0, $1) => getWindowRectDimension($0, $1),
-  95434: ($0, $1) => getWindowRectDimension($0, $1),
-  95471: $0 => destroyWindow($0)
+  96312: ($0, $1) => showWindow($0, $1),
+  96337: ($0, $1) => showWindow($0, $1),
+  96362: ($0, $1, $2, $3, $4) => moveWindow($0, $1, $2, $3, $4),
+  96396: ($0, $1) => getWindowRectDimension($0, $1),
+  96433: ($0, $1) => getWindowRectDimension($0, $1),
+  96470: ($0, $1) => getWindowRectDimension($0, $1),
+  96507: ($0, $1) => getWindowRectDimension($0, $1),
+  96544: $0 => destroyWindow($0)
 };
 
 // Imports from the Wasm binary.

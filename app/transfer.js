@@ -1,7 +1,7 @@
 // "Gioca su un altro dispositivo": un link (e un QR code) con dentro la partita salvata. GPL-3.0.
 // La partita viaggia compressa dopo il #, che il browser non manda mai al server.
 (() => {
-  const ROOT = 'HKEY_CURRENT_USER\\Software\\Obscured Truckware\\Tabboz Simulator 32';
+  const ROOT = (window.tabbozSim ? window.tabbozSim.radice : 'HKEY_CURRENT_USER\\Software\\Obscured Truckware\\Tabboz Simulator 32');
   const SITE = 'https://tabbozsimulator2.tongatron.org/';
   const TAG = '#partita=';
   const gameKeys = () => Object.keys(localStorage).filter(k => k === ROOT || k.startsWith(ROOT + '\\'));
@@ -18,7 +18,8 @@
     for (const k of gameKeys()) save[k === ROOT ? '' : k.slice(ROOT.length + 1)] = localStorage.getItem(k);
     const json = new TextEncoder().encode(JSON.stringify(save));
     const code = window.CompressionStream ? 'z' + b64(await pipe(json, CompressionStream, 'deflate-raw')) : 'j' + b64(json);
-    return SITE + TAG + code;
+    const sim = window.tabbozSim && window.tabbozSim.id !== 'tabboz' ? '?sim=' + window.tabbozSim.id : '';
+    return SITE + sim + TAG + code;
   }
 
   async function readLink(hash) {

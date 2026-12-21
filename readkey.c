@@ -87,7 +87,9 @@ char *RRKey(char *xKey)
 #endif
 
 #define REG_MAXSIZE 30 // Numero massimo di caratteri
-#define TABBOZ_KEY_NAME "Software\\Obscured Truckware\\Tabboz Simulator 32"
+// La chiave dipende dal simulatore scelto (pacchetto.c).
+extern char tabboz_key_name[];
+#define TABBOZ_KEY_NAME tabboz_key_name
 
 void SpegniISuoni()
 {

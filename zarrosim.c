@@ -197,7 +197,7 @@ void ResetMe(int primavolta)
         STARTcmdShow = 1;
         timer_active = 1;
         sound_active = 1;
-        euro = 0;
+        euro = pacchetto_euro;
         sesso = 'M';
         strcpy(Nome, "Tizio");
         strcpy(Cognome, "Caio");
@@ -310,6 +310,7 @@ void InitTabboz(void)
                          // questa funzione ! non c'e' nessuno documento fottuto che mi abbia aiutato !
 #endif
     nome_del_file_su_cui_salvare[0] = 0;
+    CaricaPacchetto(); // tabelle e salvataggio del simulatore scelto (pacchetto.c)
 
     // Inizializzazione dei numeri casuali...
     randomize();
@@ -525,6 +526,8 @@ static void CaricaTutto(void)
     {
         euro = 0;
     }
+    if (pacchetto_euro)
+        euro = 1;
 
 #ifdef NOTABBOZZA
     sesso = 'M';

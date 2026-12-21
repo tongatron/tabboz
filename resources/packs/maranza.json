@@ -1,0 +1,730 @@
+{
+ "formato": 1,
+ "nome": "Maranza Simulator",
+ "descrizione": "Il Tabboz trent'anni dopo: tuta, TN, monopattino, svapo e follower. Parodia: i personaggi sono idioti per costruzione.",
+ "valuta": "euro",
+ "tabelle": {
+  "mezzi": [
+   {
+    "nome": "Nessun mezzo"
+   },
+   {
+    "nome": "Xiaomeh Pro 2"
+   },
+   {
+    "nome": "Segwey Ninebot Max"
+   },
+   {
+    "nome": "Yamaha T-Maxxo usato"
+   },
+   {
+    "nome": "Xiaomeh Pro 2 sbloccato"
+   },
+   {
+    "nome": "Xiaomeh Ultra 4"
+   },
+   {
+    "nome": "Segwey GT Sport"
+   },
+   {
+    "nome": "BMV Serie 1 del cugino"
+   }
+  ],
+  "materie": [
+   null,
+   {
+    "nome": "Laboratorio"
+   },
+   {
+    "nome": "Matematica"
+   },
+   {
+    "nome": "Italiano"
+   },
+   {
+    "nome": "Inglese"
+   },
+   {
+    "nome": "Diritto"
+   },
+   {
+    "nome": "Educazione civica"
+   },
+   {
+    "nome": "Informatica"
+   },
+   {
+    "nome": "Scienze motorie"
+   },
+   {
+    "nome": "Storia"
+   }
+  ],
+  "lavori": [
+   null,
+   {
+    "nome": "Glovo-ne Consegne"
+   },
+   {
+    "nome": "Volantini Porta a Porta"
+   },
+   {
+    "nome": "Amazzon Magazzino"
+   },
+   {
+    "nome": "Autolavaggio Lavo Bene"
+   },
+   {
+    "nome": "Outlet di Serravalle"
+   },
+   {
+    "nome": "McDrive di Assago"
+   },
+   {
+    "nome": "Ricambi Telefoni Rotti"
+   },
+   {
+    "nome": "Paninoteca Il Panozzo"
+   }
+  ],
+  "fumo": [
+   {
+    "nome": "Elf Barre Mango Ghiaccio"
+   },
+   {
+    "nome": "Elf Barre Fragola Kiwi"
+   },
+   {
+    "nome": "Lost Marie Anguria"
+   },
+   {
+    "nome": "Lost Marie Pesca"
+   },
+   {
+    "nome": "Lost Marie Red Bull"
+   },
+   {
+    "nome": "Vozoll Blue Razz"
+   },
+   {
+    "nome": "Vozoll Cola Ghiacciata"
+   },
+   {
+    "nome": "Gee Pod Menta"
+   },
+   {
+    "nome": "Gee Pod Mirtillo"
+   },
+   {
+    "nome": "Svapo del Discount Blu"
+   },
+   {
+    "nome": "Svapo del Discount Rosso"
+   },
+   {
+    "nome": "Unlucky Pod"
+   },
+   {
+    "nome": "Unlucky Pod Light"
+   },
+   {
+    "nome": "Malborro Vape Medium"
+   },
+   {
+    "nome": "Malborro Vape Rosso"
+   },
+   {
+    "nome": "Malborro Vape Light"
+   },
+   {
+    "nome": "Pod Rosa Unicorno"
+   },
+   {
+    "nome": "Pod Arcobaleno"
+   },
+   {
+    "nome": "Puff Bar Blu"
+   },
+   {
+    "nome": "Puff Bar Rossa"
+   },
+   {
+    "nome": "Iqoss Heets"
+   },
+   {
+    "nome": "Iqoss Heets Light"
+   },
+   {
+    "nome": "Armadis Vape"
+   },
+   {
+    "nome": "Winstonz Pod"
+   }
+  ],
+  "telefoni": [
+   {
+    "nome": "Xiaomeh Redmi usato"
+   },
+   {
+    "nome": "Samsunk Galaxy A"
+   },
+   {
+    "nome": "aiPhone 15 Pro"
+   }
+  ],
+  "operatori": [
+   {
+    "nome": "Iliadd"
+   },
+   {
+    "nome": "TIN"
+   },
+   {
+    "nome": "VentoTre"
+   },
+   {
+    "nome": "Iliadd"
+   },
+   {
+    "nome": "Iliadd"
+   },
+   {
+    "nome": "TIN"
+   },
+   {
+    "nome": "TIN"
+   },
+   {
+    "nome": "VentoTre"
+   },
+   {
+    "nome": "VentoTre"
+   }
+  ]
+ },
+ "stringhe": {
+  "200": "Aurora",
+  "201": "Giorgia",
+  "202": "Sofia",
+  "203": "Chanel",
+  "204": "Yasmine",
+  "205": "Martina",
+  "206": "Ginevra",
+  "207": "Noemi",
+  "208": "Sara",
+  "209": "Gaia",
+  "210": "Alessia",
+  "211": "Sharon",
+  "212": "Jessica",
+  "213": "Nicole",
+  "214": "Rania",
+  "215": "Kimberly",
+  "216": "Ludovica",
+  "217": "Asia",
+  "218": "Ines",
+  "219": "Greta",
+  "300": "Ti ha visualizzato, ha fatto lo screen e l' ha mandato nel gruppo delle amiche...",
+  "301": "Scusa... insomma, sto gia' con uno.. uno vero, col T-Max.",
+  "302": "Fai cringe pure quando respiri, fra...",
+  "303": "Sei troppo per me, fra... troppo brutto, troppo povero e troppo profumato di svapo alla fragola...",
+  "304": "Sei la persona piu' tossica che ho incontrato sulla faccia della terra, e conosco mio cugino che vende i pod falsi...",
+  "305": "Piuttosto mi faccio suora. Su TikTok, ma suora.",
+  "306": "Spero che tu stia scherzando... il mio ragazzo fa MMA, ha 40k follower e una sorella che fa ancora piu' paura...",
+  "307": "Vorrei tanto mettermi con te, davvero... ora pero' devo lavorare su me stessa, spero che tu mi capisca...",
+  "308": "Sono gia' impegnata... e comunque anche se fossi l' ultimo maschio di Rozzano, no.",
+  "309": "Mi dispiace ma non sei il mio tipo... a me piacciono alti, con la spunta blu, il T-Max e un padre che paga...",
+  "311": "Sono appena uscita da una storia tossica, e tu hai proprio la faccia della prossima.",
+  "312": "Siete tutti uguali... Chissa' a quante altre hai mandato lo stesso vocale con quella voce da duro che ti si rompe a meta'...",
+  "313": "Fra... no... cioe'... no... ma proprio no, wallah.",
+  "314": "Mettermi con te ???? Ha,ha,ha ! Aspetta che faccio lo screen e lo metto nelle storie.",
+  "316": "Comincia a tirarti su la tuta, che si vedono le mutande col buco...",
+  "317": "Hai sbagliato chat. E anche vita.",
+  "318": "Vai a farti fottere, fra...",
+  "319": "O, scusa, mi sono dimenticata di dirti che sono fidanzata... con tuo cugino.",
+  "600": "Svapare nuoce gravemente alla salute, alla paghetta e alla dignita'",
+  "601": "La nuvola alla fragola fa schifo alle persone che vi circondano",
+  "602": "Ogni anno lo svapo brucia piu' paghette del Gratta e Vinci della nonna",
+  "603": "Proteggete i bambini: non svapate Mango Ghiaccio in faccia al fratellino",
+  "604": "Svapare nel cesso della scuola non vi rende invisibili: il fumo e' rosa",
+  "605": "Lo svapo provoca malattie cardiovascolari e storie imbarazzanti",
+  "606": "Donne incinte: lo svapo nuoce al vostro bambino. Anche se e' alla fragola.",
+  "607": "Lo svapo provoca dipendenza. Anche quello all' anguria. Soprattutto quello.",
+  "1000": "Cerchi la rissa al centro commerciale per fare il video: due milioni di views... peccato che quello che le prende sei tu. Al rallentatore.",
+  "1001": "Cadi in un tombino aperto mentre fai una storia. La storia viene benissimo.",
+  "1021": "Mentre giri per il quartiere con i tuoi fra, un piccione ti caga sul Monclèr. Quello vero. L' unico.",
+  "1022": "Cadi nel laghetto di Parco Sempione mentre fai il video da duro. Il borsello galleggia, tu no.",
+  "1023": "Mentre giri per il quartiere con i tuoi fra, un cane ti piscia sulle TN. Il padrone ride.",
+  "1024": "Un kebab delle 4 di notte ti tiene sul cesso fino a lunedi'.",
+  "1025": "Bevi tre Red Bull con la vodka del discount e vomiti sul monopattino di un tuo fra. Lui ti blocca ovunque.",
+  "1026": "Sei seduto al bar della stazione con i tuoi fra, passa una ragazza e le fai dei commenti da maranza... Poi si gira e ti accorgi che e' un uomo.",
+  "1027": "Sei fermo al semaforo col monopattino, un TIR ti passa vicino e ti lava di fango. Era la tuta buona.",
+  "1028": "Il telefono si scarica e non arrivi a un appuntamento importante. Lei intanto e' gia' con un altro.",
+  "1029": "Ti bannano l' account per contenuti violenti: era il video di te che inciampi.",
+  "1030": "Qualcuno scrive 'cringe' sotto il tuo ultimo outfit. E' tua sorella.",
+  "1031": "Senza una precisa ragione, fai un pezzo drill contro il prof di ",
+  "1032": "Con il monopattino 'trovato' da un tuo amico, righi la macchina del prof di ",
+  "1033": "Lanci lo svapo dalla finestra della classe e centri in testa il prof di ",
+  "1034": "Copi da ChatGPT anche la frase 'come modello linguistico' nella verifica di ",
+  "1035": "All' interrogazione rispondi 'fra, sei serio?' al prof di ",
+  "1036": "Metti nelle storie un fotomontaggio della madre del prof di ",
+  "1037": "Ti sei dimenticato della verifica di ",
+  "1038": "Guardi video di risse per tutta l' ora di ",
+  "1039": "Dormi con la testa sul banco e la bava sul libro di ",
+  "1040": "Fai scena muta e poi bestemmi sottovoce all' interrogazione di ",
+  "1041": "Sei sempre il solito ! Che bisogno c'e' di gridare solo perche' ho messo like a un tuo amico ! Sei proprio un insensibile. Addio.",
+  "1042": "Ho trovato un ragazzo con 1000 volte i tuoi follower, quindi, visto che sono una ragazza emancipata, ora ti lascio e mi metto con lui.",
+  "1043": "Non hai il T-Max, non hai la spunta blu, non hai un lavoro e ti lavi poco. Sei proprio noioso...",
+  "1044": "Sei la persona piu' tossica che io abbia mai incontrato sulla faccia della terra. Spero che resteremo amici. ",
+  "1046": "Fra, mollami ! E ridammi il caricatore.",
+  "1047": "Sono in un momento molto delicato della mia vita, in cui ho bisogno di tempo per lavorare su me stessa. Addio.",
+  "1048": "Forse e' meglio se non ci sentiamo piu' per un po' di tempo... tipo per sempre.",
+  "1049": "Capiscimi... mia madre dice che sei un maranza. E ha ragione.",
+  "1050": "Ti amo troppo per poter restare ancora insieme a te. Ti ho gia' tolto dagli amici piu' stretti. Addio.",
+  "1100": "Guardi troppo a lungo la ragazza del personal trainer e lui ti gonfia di botte. Davanti a tutti.",
+  "1101": "Mentre fai un video in palestra vieni travolto da un tapis roulant impazzito.",
+  "1102": "Scopri di aver preso le pillole per dimagrire della nonna al posto delle proteine.",
+  "1104": "Facendo un selfie col bilanciere, ti sbilanci e precipiti dalla finestra dietro le tue spalle.",
+  "1105": "Giocherellando con un bilanciere, ti fracassi le palle.",
+  "1106": "Per un simpatico scherzo, il tuo armadietto viene dato alle fiamme. C'era dentro lo svapo.",
+  "1107": "Una ragazza ti guarda e ride per le vistose chiazze di sudore sulla tuta lucida...",
+  "1108": "Dopo 5 minuti di tapis roulant cadi al suolo stremato. Almeno hai fatto la storia.",
+  "1109": "Ti fregano il borsello negli spogliatoi; lo ritrovi una settimana dopo in vendita su Subito.",
+  "1200": "Kevin",
+  "1201": "Mohamed",
+  "1202": "Christian",
+  "1203": "Youssef",
+  "1204": "Jason",
+  "1205": "Amir",
+  "1206": "Mattia",
+  "1207": "Ayoub",
+  "1208": "Brayan",
+  "1209": "Denis",
+  "1210": "Lil Pod",
+  "1211": "Yung Borsello",
+  "1212": "MC Svapo",
+  "1213": "Sick Fra",
+  "1214": "Drippy",
+  "1215": "Baby Tuta",
+  "1216": "Er Monopattino",
+  "1217": "Zio Tuta",
+  "1218": "Gianpaolo",
+  "101": "Serata trap in un capannone di circa 134.000mq in zona industriale.\nFumo, laser e casse cosi' forti che ti vibra il borsello.\n%s - Chiuso il Lunedi'\nSelezione all' ingresso: niente tute false.",
+  "102": "Il fast food aperto tutta la notte, unico posto caldo dopo le 2.\nSi balla in fila al drive con la musica dal telefono, tra patatine e nuggets.\nA mezzanotte crocchette per tutti.\n%s consumazione compresa. Chiuso il Giovedi'.",
+  "103": "Da sempre punto di ritrovo per influencer, modaioli, giovani della Milano bene, maranza e non.\nPer chi ama le scale mobili e i vigilantes.\nA due passi dalla tangenziale.\n%s - Chiuso il Lunedi'.",
+  "104": "Elegante prive' dove non mancano le sorprese.\nEx sala slot di periferia ora trasformata in lussuosa sala slot del centro storico.\n%s\nSelezione all' ingresso.- Chiuso il Lunedi'.",
+  "105": "Che dire di questo storico ritrovo ?\nMeglio non dire niente, che poi finisce al TG...\n%s - Chiuso il Mercoledi'.",
+  "106": "Il massimo dell' economico per il maranza che\nnon deve chiedere mai\n(ai genitori i soldi per ricaricare lo svapo).\n%s - Chiuso il Martedi'.",
+  "107": "Live del rapper di zona in un ex parcheggio multipiano.\nTra un pezzo e l' altro il rapper chiede a tutti di seguirlo su Insta.\n%s - Chiuso il Lunedi'.",
+  "108": "Rave fuori porta in una cascina abbandonata, con ampi prati dove ballare all' aperto ed una splendida vista sulle montagne innevate del bassopiano siberiano orientale.\n%s - Chiuso la Domenica.\nTangenziale Est uscita Novosibirsk.",
+  "1300": "Cioe' tipa... zero...",
+  "1301": "Ohhhhh..... stammi alla larga, wallah...",
+  "1302": "Ohhhhh..... vedi di mollarmi, fra !!!!",
+  "1303": "Cioe', zero proprio...",
+  "1304": "Senti troietta, vai a rompere i coglioni a qualcun altro, che sto in call coi fra...",
+  "1306": "Lasciami stare, sto registrando il pezzo...",
+  "1307": "Scusa... sei una gran bella ragazza... ma... ecco... hai meno follower di me...",
+  "1310": "Scusami tipa, non dirlo ai miei fra, pero' io sono... ecco... insomma... gay...",
+  "1311": "Spostati, che mi copri la luce del selfie...",
+  "1312": "Tu.... con me ???? ha,ha,ha.... aspetta che lo scrivo nel gruppo.",
+  "1315": "Sono confuso... e pure un po' fatto di Red Bull...",
+  "1316": "Scusa, sono gia' impegnato... con la PlayStation.",
+  "1317": "Ho bisogno di stare da solo... coi miei fra...",
+  "1318": "Ti vedo solo come una sorella, fra",
+  "1319": "Si e' fatto tardi, mi scade il noleggio del monopattino... ne riparliamo domani, ok...",
+  "1342": "Credo che tu sia la mia migliore amica... la mia migliore fra, proprio.",
+  "1343": "Hai presente quella tua amica, quella con 50k follower che mi hai fatto conoscere l' altro giorno...",
+  "1345": "Basta, sono stufo di tutte le tue paranoie ! Mi controlli pure l' ultimo accesso !",
+  "1348": "Capiscimi... devo prendere un po' di tempo per pensare alla mia carriera da trapper...",
+  "1349": "Forse e' meglio se non ci sentiamo piu'... mia madre non vuole.",
+  "1350": "Addio. E ridammi la felpa.",
+  "1402": "These carefully selected chemical flavours have been skillfully blended to taste like a melted ice lolly.\n",
+  "1403": "These carefully selected chemical flavours have been skillfully blended to taste like a melted ice lolly.\n",
+  "1404": "These carefully selected chemical flavours have been skillfully blended to taste like a melted ice lolly.\n",
+  "1405": "Specially sweet\n",
+  "1406": "King size cloud\n",
+  "1411": "Unlucky Pods are a blend of the finest artificial mango, watermelon and other choice flavours. Their manufacture includes the unlucky puff process. It' s sugared.",
+  "1412": "Unlucky Pods are a blend of the finest artificial mango, watermelon and other choice flavours. Their manufacture includes the unlucky puff process. It' s sugared.",
+  "1418": "Famous disposable pods.\nWherever particular people vape.\n",
+  "1419": "Famous disposable pods.\nWherever particular people vape.\n",
+  "1422": "Armadis Vape contains an original blend of selected Glycerin, Propylene and Oriental flavourings, whose natural factory processes guarantee its authentic cloud satisfaction."
+ },
+ "testi": {
+  "Stato Scooter": "Stato del mezzo",
+  "Rapporto con la tipa": "Situazione sentimentale",
+  "Concessionario": "Monopattini & Affini",
+  "Fai benza": "Ricarica la batteria",
+  "Benzina:": "Batteria:",
+  "Gareggia con lo scooter": "Gareggia col mezzo",
+  "Papa', mi dai 100000 lire ?": "Pa', mi dai 50 euro ?",
+  "Telefonino": "Telefono",
+  "Palestra": "Palestra & Barber",
+  "Sizze:": "Pod:",
+  "Lampada": "Sfumatura dal barber",
+  "Marmitta": "Firmware",
+  "Marmitta:": "Firmware:",
+  "Carburatore": "Centralina",
+  "Carburatore:": "Centralina:",
+  "Pistone/Cilindro": "Motore",
+  "Pistone/Cilindro;": "Motore:",
+  "Filtro dell' aria": "Gomme",
+  "Filtro dell' aria:": "Gomme:",
+  "Cilindrata:": "Potenza:",
+  "Silenziosa": "Originale",
+  "Rumorosa": "Sbloccato",
+  "Rumorosissima": "Dal forum russo",
+  "70cc": "250W",
+  "90cc": "350W",
+  "120cc": "500W",
+  "150cc": "1000W",
+  "P1": "Base",
+  "P2": "Piene",
+  "P2+": "Tubeless",
+  "Extreme": "Off-road",
+  "16/16": "36V",
+  "19/19": "48V",
+  "20/20": "52V",
+  "24/24": "60V",
+  "(50.000)": "(25 €)",
+  "(120.000)": "(60 €)",
+  "(200.000)": "(100 €)",
+  "(270.000)": "(135 €)",
+  "(300.000)": "(150 €)",
+  "(400.000)": "(200 €)",
+  "(470.000)": "(235 €)",
+  "(500.000)": "(250 €)",
+  "(600.000)": "(300 €)",
+  "(650.000)": "(325 €)",
+  "(800.000)": "(400 €)",
+  "(1.000.000)": "(500 €)",
+  "Magutty Firecow": "Xiaomeh Pro 2",
+  "Magutty Firecow+": "Xiaomeh Pro 2 sbloccato",
+  "Magutty Firecow II": "Xiaomeh Ultra 4",
+  "Honda F98": "Segwey Ninebot Max",
+  "Honda F98s": "Segwey GT Sport",
+  "Mizzubisci R200 Millenium": "Yamaha T-Maxxo usato",
+  "Motorolo d170": "Xiaomeh Redmi usato",
+  "Motorolo 8700": "Samsunk Galaxy A",
+  "Macro TAC 8900": "aiPhone 15 Pro",
+  "Onmitel Pronto Italia": "Iliadd",
+  "Delecom Italia Mobile": "TIN",
+  "Magneti Budelli": "Glovo-ne Consegne",
+  "Magenti Budelli": "Glovo-ne Consegne",
+  "Acciaierie Diamine": "Volantini Porta a Porta",
+  "Diamine": "Volantini Porta a Porta",
+  "Testmec": "Amazzon Magazzino",
+  "TESTMEC": "AMAZZON MAGAZZINO",
+  "T.I.B.B.": "Autolavaggio Lavo Bene",
+  "October": "Outlet di Serravalle",
+  "October Heavy Industries": "Outlet di Serravalle",
+  "Arond's": "McDrive di Assago",
+  "Arlond's": "McDrive di Assago",
+  "Arlond's Food Company": "McDrive di Assago",
+  "286 - Computer d' annata": "Ricambi Telefoni Rotti",
+  "286 - Computer d' annata Sm.dgl.Strnz.": "Ricambi Telefoni Rotti",
+  "Ricopio": "Paninoteca Il Panozzo",
+  "RICOPIO": "PANINOTECA IL PANOZZO",
+  "Agraria:": "Laboratorio:",
+  "Fisica:": "Matematica:",
+  "Attivita' culturali:": "Italiano:",
+  "Attivita' culurali:": "Italiano:",
+  "Attivita' matematiche:": "Inglese:",
+  "Scienze industriali:": "Diritto:",
+  "Elettrochimica:": "Educazione civica:",
+  "Petrolchimica:": "Informatica:",
+  "Filosofia aziendale:": "Scienze motorie:",
+  "Metallurgia:": "Storia:",
+  "Rissa con un metallaro": "Rissa con un ultrà"
+ },
+ "finestre": {
+  "4": {
+   "Splush": "Serata Trap Drip",
+   "QB": "McDrive h24",
+   "Spoking": "Centro Commerciale",
+   "Madame Close": "Privé Gold",
+   "Number 0": "Arco della Pace",
+   "Spuce": "Bar della Stazione",
+   "Honeywood": "Live del rapper di zona",
+   "Strap Line": "Rave in cascina"
+  },
+  "72": {
+   "Vendesi Panda, anno 1989, 140.000 Km, colore rosso, perfetto stato di conservazione.": "Vendesi monopattino 'trovato' ieri sera, colore nero, perfetto stato, nessuna domanda. Chiedere di Denis al bar della stazione."
+  },
+  "80": {
+   "Giubbotto originale \"Fatiscenza\", elegante e raffinato, e' adatto a tutte le occasioni, dalla serata con gli amici, alle feste piu' esclusive.": "Piumino \"Monclèr\" nero, originale (giura il venditore), adatto a tutte le occasioni: dal centro commerciale al centro commerciale.",
+   "Giubbotto \"Fatiscenza\", nella sua nuova versione, per essere sempre in linea con i tempi che cambiano.": "Felpa \"Nayk Tech Fleece\" nella nuova colorazione grigio-tuta-da-carcerato, per essere sempre in linea con la questura.",
+   "Ecco qualcosa per i piu' ricercati! Come puo' mancare nell' armadio un vestito come questo ??? Compratelo subito, non ve ne pentirete.": "Giacca \"The North Faccia\": per chi deve scalare l' Everest della fermata del bus. Compratela subito, non ve ne pentirete."
+  },
+  "84": {
+   "* Tutti i giubbotti della linea \"Fatiscenza\" sono fatti con materiali altamente infiammabili, da tenere lontano da fonti di calore...": "* Tutti i piumini \"Monclèr\" sono cuciti a mano in un capannone di periferia. Tenere lontano dalla pioggia e dalle domande...",
+   "Giacca di pelle... cos' altro dire ?": "Gilet \"Stone Isola\" con la toppa. Senza toppa non vale.",
+   "Giubbotto \"Fatiscenza\" Green Line*, per tutti quelli che possono permetterselo.": "Piumino \"Monclèr\" lucido*, per tutti quelli che possono permetterselo (cioe' nessuno del quartiere).",
+   "\"Fatiscenza White\" con una comoda imbottitura in piumino sintetico *, e' adatto per tutte le stagioni.": "Piumino \"Monclèr\" bianco*: resta bianco fino al primo kebab."
+  },
+  "81": {
+   "Hai sempre sognato di essere una scacchiera ?? Eccoti accontentato ! Realizzati in 100% acrilico.": "Cargo \"Carhartz\" con 14 tasche: in una ci sono le chiavi, nelle altre 13 il vuoto.",
+   "Pantaloni gessati stile anni '30, comunque sono tornati di moda ed ogni zarro che si rispetti doverebbe averne un paio.": "Jeans strappati: piu' buchi hanno, piu' costano. Ogni maranza che si rispetti dovrebbe averne un paio.",
+   "Pantaloni per il tempo libero firmati da una delle marche piu' prestigiose e costose di abbigliamento sportivo.": "Pantaloni della tuta \"Nayk\", firmati da una delle marche piu' costose di abbigliamento sportivo. Per non fare sport.",
+   "Pantaloni realizzati da uno dei piu' eccentrici e stravaganti stilisti del momento utilizzando fibra di bottiglie di plastica reciclate.": "Tuta completa lucida in fibra di bottiglie di plastica riciclate: fruscia quando cammini, cosi' tutti sanno che arrivi."
+  },
+  "82": {
+   "Comode ed eleganti, dalla linea Old style, se avete un po' di soldi da buttare, dovete assolutemente comprarle.": "\"Air Max TN\" del mercato del sabato: identiche alle originali, tranne il logo al contrario.",
+   "Il massimo della tendenza per i giovani d' oggi ! Queste scarpe, scomode e brutte, fanno sicuramente per voi !": "\"Air Max TN\" originali ! Scomode e brutte, ma senza le TN non ti fanno nemmeno entrare in stazione.",
+   "Volete essere alla moda spendendo poco ??? Queste scarpe rialzate con mattoni forati sono quello che ci vuole per voi !": "Volete essere alla moda spendendo poco ??? Ciabatte \"Nayk\" con calzini bianchi di spugna: il look del giovane imprenditore di quartiere."
+  },
+  "83": {
+   "Come poteva mancare il massimo della tendenza per i giovani d' oggi nella nuova colorazione Prugna?": "\"Air Jordanz 4\" nella nuova colorazione Prugna: le hai viste su TikTok, ora le hai anche ai piedi.",
+   "E per chi volesse osare ancora di piu', ecco la nuova colorazione Tendenza, per non passare inosservati.": "\"Air Jordanz 1\" colorazione Tendenza: guai a chi te le pesta.",
+   "Stile e semplicita' in una scarpa dal desing moderno, disponibile nei colori tenui e delicati o sgargianti e decisi.": "\"Yeezus\": stile e semplicita' in una scarpa disegnata da un tizio che ha litigato con tutti."
+  },
+  "85": {
+   "Ecco qualcosa per le piu' ricercate! Come puo' mancare nell' armadio un vestito come questo ??? Compratelo subito !!!": "Piumino \"Monclèr\" corto: lascia la pancia scoperta, cosi' prendi freddo ma con stile. Compratelo subito !!!",
+   "Qualcosa di classico per andare in giro tutti i giorni... nei colori grigio neutro, grigio pece, grigio scuro, grigiastro e grigio.": "Leggings per andare in giro tutti i giorni... nei colori nero, nero opaco, nero lucido, nerastro e nero.",
+   "Siete delle appassionate sportive che non potete vivere senza un famoso marchio stampato addosso ???": "Siete delle appassionate sportive che non hanno mai fatto sport ??? Tuta \"Nayk\" coordinata rosa cipria."
+  },
+  "86": {
+   "Ti senti uscita dagli anni '70 anche se non sai neanche che cosa sono stati ???": "Ti senti uscita dagli anni 2000 anche se sei nata nel 2010 ??? Jeans a vita bassa.",
+   "Una bella maglietta firmata e un po' tarocca ti manca, vero ?": "Una borsetta \"Guccy\" del mercato ti manca, vero ? La G e' un po' storta, ma chi se ne accorge.",
+   "Un capo imbottito adatto a tutte le stagioni, specialmente l'inverno. Per tutte quelle che non hanno paura del mal di gola.": "Un piumino lungo fino ai piedi, adatto a tutte le stagioni, specialmente a luglio."
+  },
+  "121": {
+   "Lo stile e' classico e inconfondibile ma le prestazioni sono interamente rinnovate e di altissimo livello. Mototolo 8700 consente un\\x92autonomia di conversazione sorprendente (ben 9 mesi!) e un tempo di standby fino a 135 anni": "Samsunk Galaxy A: la batteria dura un giorno se non lo usi, la fotocamera fa foto sfocate e ci gira TikTok. Basta e avanza.",
+   "DUAL BAND 900/ 1800 Motorolo Macro Tac 8900 e' il primo telefono cellulare in commercio in grado di passare automaticamente dalla banda di frequenza GSM 900 alla banda GSM 1800.": "5G. aiPhone 15 Pro a rate: 48 rate da 30 euro, l' ultima la paghi a 22 anni. Fa le storie piu' belle del quartiere.",
+   "Liberta', versatilita' e sicurezza di comunicazione a prezzo giusto, queste le caratteristiche del telefono cellulare GSM Motorolo d170.": "Xiaomeh Redmi usato, con lo schermo gia' crepato in omaggio e una cover di Spiderman."
+  },
+  "290": {
+   "Sede: Sesto San Giovanni": "Sede: un' app",
+   "Magneti, dadi, bulloni, ferodi, turbine, aerei, patatine, attrezi da lavoro, parti meccaniche, missili, cannoni, dadi per il brodo, viti, chiavi, brugole, lime, carri armati, montacarichi, muletti, etc...": "Panini, sushi tiepido, kebab, pizza fredda, le sigarette di tua zia, la spesa della signora del terzo piano, etc...",
+   "INDUSTRIA PESANTE: La Magneti Budelli produce su richiesta oggetti metallici, tra cui:": "CONSEGNE A DOMICILIO: Glovo-ne porta a casa di chi non ha voglia di uscire:",
+   "FATTURATO: 1,500 MILIARDI DI LIRE": "FATTURATO: 3 miliardi. Ai rider 3 euro a consegna."
+  },
+  "291": {
+   "Sede: Sconosciuta": "Sede: un garage a Corsico",
+   "Tubi saldati, tondini, lamiere, trafilati, laminati, banda stagnata.": "Volantini di pizzerie, compro oro, sushi all you can eat, palestre, centri estetici e partiti politici.",
+   "ACCIAIERIE E FERIERE: Produzione su vasta scala di:": "DISTRIBUZIONE CAPILLARE: Riempiamo le cassette della posta di:",
+   "FATTURATO: Sconosciuto": "FATTURATO: Pagato a cassetta."
+  },
+  "292": {
+   "Sede: Livorno, Italia": "Sede: Castel San Giovanni (PC)",
+   "Motoseghe, motoseghe cingolate, muletti, schiaccia sassi, camion da cava, martelli pneumatici, lance termiche, armature, scavatrici, profilattici, hard disk.": "Pacchi, pacchi dentro pacchi, cover per telefoni, friggitrici ad aria, ring light, tute \"originali\", altri pacchi.",
+   "MACCHINE DA LAVORO: Tra i prodotti piu' conosciuti della TESTMEC ci sono:": "LOGISTICA: Tra le cose piu' spostate dai magazzinieri ci sono:",
+   "FATTURATO: Sconosciuto": "FATTURATO: Tanto. Tasse: poche."
+  },
+  "293": {
+   "Treni, locomotori, pezzi per mezzi pesanti, motori per navi, turbine, reattori nucleari, centrali idroelettriche, motori a curvatura per navi stellari, mezzi cingolati.": "Lavaggio a mano, lavaggio a mano con lo straccio sporco, lucidatura T-Max, profumino al pino, aspirazione briciole di patatine.",
+   "MATERIALE ROTABILE O MOBILE: Produzione materiali pesanti od ad alta tecnologia:": "AUTOLAVAGGIO: Servizi offerti:",
+   "FATTURATO: 27.600 MILIARDI DI LIRE": "FATTURATO: In nero."
+  },
+  "294": {
+   "Sede: Mosca, Russia": "Sede: Serravalle Scrivia (AL)",
+   "Servizi di costruzione, equipaggiamento per il trattamento del combustibile, nocciolo dei reattori nucleari, fornitura di plutonio, inceneritori di rifiuti radioattivi, riprocessamento e trattamento delle acque.": "Tute scontate del 3%, piumini della stagione 2019, scarpe spaiate, cinture \"Guccy\", borselli e code infinite.",
+   "ENERGIA NUCLEARE: l' October Heavy Industries fornisce i seguenti servizi per l'industria nucleare:": "OUTLET: Serravalle offre ai giovani:",
+   "FATTURATO: 161.500 MILIARDI DI LIRE": "FATTURATO: Tutta la tredicesima di tuo padre."
+  },
+  "295": {
+   "Sede: Vevey, Svizzera": "Sede: Assago, la rotonda dopo l' IKEA",
+   "Smorties(Dolci), Galac(Dolci), Toffe(Dolci), Vismaro(Salumi), Ethoprop(Pesticida), Scasso(Olio), Mera(Acqua), Sant' Ansemo(Acqua), Mare Fresko(Surgelati), Surgelami(Surgelati, DBCP(Vermicida), Maggio(Dadi), Rodo(Freni a disco)": "McCrispy, McNuggets, patatine molli, McFlurry con la macchina rotta, Happy Meal per adulti tristi, caffe' del giorno prima.",
+   "ALIMENTARI: l' Arlond's Food Company distribuisce i seguenti prodotti:": "FAST FOOD: il McDrive di Assago serve:",
+   "FATTURATO: 36.530 MILIARDI DI LIRE": "FATTURATO: 4 euro alla volta."
+  },
+  "296": {
+   "Ecco finalmente l'unica discarica abusiva dove potrete buttare tutti i vostri rottami informatici e riaquistarli al doppio del prezzo...": "Schermi rotti riparati in 20 minuti (o 20 giorni), caricatori che durano una settimana e telefoni \"ricondizionati\" di provenienza misteriosa.",
+   "Sede: Venegono Superiore": "Sede: Via Padova",
+   "FATTURATO: 1.530 MILIARDI DI NOCCIOLINE.": "FATTURATO: Solo contanti."
+  },
+  "297": {
+   "Sede: Tokio,Japan": "Sede: davanti allo stadio",
+   "La RICOPIO, e' la prima azienda al mondo che vanta innumerevoli copie illegali di libri, CD, cassette, persone, oggetti, progetti, brevetti, ecc...": "Il chiosco aperto fino all' alba: salamella, porchetta, birra calda, cipolle per tutti e salsa rosa fatta in casa (non chiedere come).",
+   "FATTURATO: Sconosciuto": "FATTURATO: Dipende dalla partita."
+  },
+  "390": {
+   "Sede: Sesto San Giovanni": "Sede: un' app",
+   "Si desidera incontrare giovani, eta' massima 30 anni, con una precedente esperienza nel settore, conoscenza della lingua inglese e dimestichezza nell' uso del PC. Trattamenti economici commisurati alle effettive capacita'.": "Glovo-ne cerca rider con mezzo proprio, nessuna paura della pioggia e delle rotonde. Pagamento a consegna: piu' corri, piu' guadagni, piu' cadi."
+  },
+  "391": {
+   "Cercasi n.6 addetti alla manutenzione delle apparecchiature, n 4. ballerine di danza classica con esperienza decennale, n.20 operai non specializzati da sfruttare e retribuire male, n.1 figli di puttana per quadri dirigenziali.": "Cercasi n.6 ragazzi per volantinaggio, n.4 per attaccare gli adesivi del compro oro sui pali, n.20 da pagare poco e in ritardo, n.1 figlio di puttana per fare il capo zona."
+  },
+  "392": {
+   "Sede: Livorno, Italia": "Sede: Castel San Giovanni (PC)",
+   "Azienda leader nella produzione di motoseghe, cerca giovani di eta' non superiore ad anni n. 22, fini, educati e di gradevole aspetto per la vendita porta a porta di motoseghe cingolate da cava e da cantiere.": "Azienda leader nella logistica cerca giovani di eta' non superiore ai 22 anni, veloci, muti e senza bisogno di andare in bagno, per spostare pacchi dalle 22 alle 6."
+  },
+  "393": {
+   "TIBB cerca: 10 Apprendisti, 1 Tecnico specializzato riparazione materiale rotabile disponibili trasferte settimanali; inglese o tedesco saranno requisiti preferenziali. 4 collaboratori/collaboaratrici eta' massima anni 30, esperti in vendita, automuniti.": "Autolavaggio Lavo Bene cerca: 10 apprendisti con lo straccio, 1 esperto in lucidatura T-Max, 4 ragazzi/e da mettere in strada col cartello LAVAGGIO 5 EURO. Paga in nero, mance comprese."
+  },
+  "394": {
+   "L' October Heavy Industries cerca personale NON SPECIALIZZATO per la pulitura di noccioli dei reattori nucleari e per lo smaltimento dei rifiuti radioattivi. NON E' RICHIESTO ALCUN TITOLO DI STUDIO.": "L' Outlet di Serravalle cerca commessi NON SPECIALIZZATI per ripiegare le felpe che i clienti hanno appena spiegato. Turni nel weekend, sorriso obbligatorio. NON E' RICHIESTO ALCUN TITOLO DI STUDIO."
+  },
+  "395": {
+   "Sede: Vevey, Svizzera": "Sede: Assago",
+   "Cerchiamo giovani dinamici e fantasiosi da inserire nella nostra catena di produzione dei pesticidi, un ramo emergente e gratificante che offre interessanti possibilita' di guadagno.": "Cerchiamo giovani dinamici e sorridenti da inserire nella crew della friggitrice, un ramo emergente e unto che offre interessanti possibilita' di guadagno e di brufoli."
+  },
+  "396": {
+   "Ecco finalmente l'unica discarica abusiva dove potrete buttare tutti i vostri rottami informatici e riaquistarli al doppio del prezzo... Cercasi personale defic..ehm con una graaande passione per l'informatica, bella o brutta presenza, perfetta padronanza del sistema ZX Spectrum, CPM, MS-DOS ver 1.0 o inferiore, padronanza della lingua di mucca, cerchiamo giovani elastici, vitali, stronzi , scazzati basta che non siano tabbozzi....": "Cercasi personale defic..ehm con mano ferma per riparare schermi rotti, nessuna domanda sulla provenienza dei telefoni, padronanza del cacciavite a stella e del bergamasco. Giovani elastici, vitali, stronzi, scazzati, basta che non siano maranza...."
+  },
+  "397": {
+   "La RICOPIO, e' la prima azienda al mondo che vanta innumerevoli copie illegali di libri, CD, cassette, persone, oggetti, progetti, brevetti, ecc... Cercasi personale disinvolto, di piccola presenza, da assumersi come copertura.": "Il Panozzo cerca personale disinvolto per la griglia delle salamelle davanti allo stadio, resistente al fumo, alle cipolle e agli ultrà. Piccola presenza, per stare dietro al bancone."
+  }
+ },
+ "sostituzioni": [
+  [
+   "Tabboz Simulator",
+   "Maranza Simulator"
+  ],
+  [
+   "Tabboz simulator",
+   "Maranza simulator"
+  ],
+  [
+   "tabbozzi",
+   "maranza"
+  ],
+  [
+   "tabbozzo",
+   "maranza"
+  ],
+  [
+   "tabbozza",
+   "maranza"
+  ],
+  [
+   "Tabbozzo",
+   "Maranza"
+  ],
+  [
+   "tabboz",
+   "maranza"
+  ],
+  [
+   "Footsmocker II",
+   "SnickerZ Outlet"
+  ],
+  [
+   "Footsmocker",
+   "SnickerZ"
+  ],
+  [
+   "Blue Riders",
+   "Tuta Planet"
+  ],
+  [
+   "Blue Rider",
+   "Tuta Planet"
+  ],
+  [
+   "Bau House",
+   "Fuorilinea Outlet"
+  ],
+  [
+   "Zoccolaro",
+   "Foot Lockdown"
+  ],
+  [
+   "Bar Tabacchi",
+   "Svaperia H24"
+  ],
+  [
+   "Concessionario Malagutty",
+   "Monopattini & Affini"
+  ],
+  [
+   "Scooter Malagutty",
+   "Monopattini Xiaomeh"
+  ],
+  [
+   "dello scooter",
+   "del mezzo"
+  ],
+  [
+   "lo scooter",
+   "il mezzo"
+  ],
+  [
+   "Lo scooter",
+   "Il mezzo"
+  ],
+  [
+   "uno scooter",
+   "un mezzo"
+  ],
+  [
+   "Uno scooter",
+   "Un mezzo"
+  ],
+  [
+   "scooter",
+   "mezzo"
+  ],
+  [
+   "Scooter",
+   "Mezzo"
+  ],
+  [
+   "metallari",
+   "ultrà"
+  ],
+  [
+   "un metallaro",
+   "un ultrà"
+  ],
+  [
+   "metallaro",
+   "ultrà"
+  ],
+  [
+   "Figosita'",
+   "Drip"
+  ],
+  [
+   "figosita'",
+   "drip"
+  ],
+  [
+   "Reputazione",
+   "Rispetto"
+  ],
+  [
+   "reputazione",
+   "rispetto"
+  ],
+  [
+   "Benzina",
+   "Batteria"
+  ],
+  [
+   "benzina",
+   "batteria"
+  ],
+  [
+   "benza",
+   "ricarica"
+  ],
+  [
+   "Dual Band",
+   "5G"
+  ],
+  [
+   "DUAL BAND",
+   "5G"
+  ],
+  [
+   "Telefonino",
+   "Telefono"
+  ],
+  [
+   "telefonino",
+   "telefono"
+  ],
+  [
+   "sigarette",
+   "pod"
+  ],
+  [
+   "Sigarette",
+   "Pod"
+  ],
+  [
+   "Ah!ah!ah!",
+   "Ahahah, fra!"
+  ]
+ ],
+ "immagini": {}
+}

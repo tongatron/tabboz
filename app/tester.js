@@ -2,7 +2,7 @@
 // Si attiva aprendo la pagina con #tester oppure toccando 5 volte la barra in alto.
 // Scrive i valori nel registro salvato in localStorage, che il motore legge all'avvio.
 (() => {
-  const ROOT = 'HKEY_CURRENT_USER\\Software\\Obscured Truckware\\Tabboz Simulator 32';
+  const ROOT = (window.tabbozSim ? window.tabbozSim.radice : 'HKEY_CURRENT_USER\\Software\\Obscured Truckware\\Tabboz Simulator 32');
   const FLAG = 'tabboz.tester';
   const key = name => ROOT + '\\' + name;
   const read = name => {

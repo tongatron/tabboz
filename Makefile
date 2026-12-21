@@ -4,6 +4,7 @@ novantotto_home = novantotto
 CFLAGS ?= -DEMSCRIPTEN -Wno-error=implicit-function-declaration -Wno-error=int-conversion \
 	-Wno-error=incompatible-pointer-types -Wno-error=incompatible-function-pointer-types -Wno-error=return-type
 sources = disco.c \
+		  pacchetto.c \
 		  eventi.c \
 		  lavoro.c \
 		  proteggi.c \

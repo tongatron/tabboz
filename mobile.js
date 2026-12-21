@@ -117,8 +117,8 @@ function school(body) {
   body.replaceChildren(subjects,find(249),find(103),find(102),find(101),stats,find(1));
 }
 
-const registryRoot = 'HKEY_CURRENT_USER\\Software\\Obscured Truckware\\Tabboz Simulator 32';
-const bookmarkKey = 'tabboz.checkpoint.v1';
+const registryRoot = (window.tabbozSim ? window.tabbozSim.radice : 'HKEY_CURRENT_USER\\Software\\Obscured Truckware\\Tabboz Simulator 32');
+const bookmarkKey = 'tabboz.checkpoint.v1' + (window.tabbozSim ? window.tabbozSim.suffisso : '');
 function gameKeys() {
   return Object.keys(localStorage).filter(key => key === registryRoot || key.startsWith(registryRoot + '\\'));
 }

@@ -310,7 +310,7 @@ body { display: flex; flex-direction: column; min-height: 100svh }
 #install-banner .primary { font-weight: bold; box-shadow: 0 0 0 1px #000, var(--raised) }
 #tester-toggle { bottom: max(64px,env(safe-area-inset-bottom)) }
 .dashboard .title-bar-text { font-size: 0 !important }
-.dashboard .title-bar-text::after { content: 'Tabboz Simulator'; font-size: .9rem }
+.dashboard .title-bar-text::after { content: var(--sim-titolo,'Tabboz Simulator'); font-size: .9rem }
 
 /* Condividi il tuo status. */
 .profile header { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px }
@@ -341,3 +341,10 @@ body { display: flex; flex-direction: column; min-height: 100svh }
 .transfer-dialog .qr-code svg { display: block; width: min(300px,70vw); height: auto }
 .transfer-dialog output { display: block; margin-top: 8px; color: var(--navy); font-size: .85rem }
 .saves .transfer { font-weight: bold }
+/* Scelta del simulatore nella schermata iniziale */
+.sim-scelta { display: flex; gap: 6px; margin: 0 0 10px }
+.sim-scelta button { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; min-height: 0; padding: 6px 10px }
+.sim-scelta button b { font-size: .95rem }
+.sim-scelta button small { font-size: .72rem; color: #404040; line-height: 1.2 }
+.sim-scelta button[aria-checked=true] { box-shadow: var(--pressed); background: var(--field) }
+.sim-scelta button[aria-checked=true] b { color: var(--navy) }

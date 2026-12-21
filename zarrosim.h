@@ -194,6 +194,9 @@ extern NEWSTSCOOTER ScooterMem[];
 
 extern STSCOOTER MaterieMem[];
 
+extern void CaricaPacchetto(void);
+extern int  pacchetto_euro;
+
 extern STCEL CellularData;
 extern STCEL CellularMem[];
 
